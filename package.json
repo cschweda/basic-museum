@@ -27,10 +27,11 @@
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
+  "//devDependencies": "typescript pinned to 6.0.3 (exact): 7.x's package drops the ./lib/tsc entry vue-tsc needs, and TS minors can add new diagnostics that break the typecheck gate. @types/node's major must track .nvmrc's Node major, not npm's latest.",
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
-    "@types/node": "^26.5.1",
+    "@types/node": "^22",
     "@vitest/coverage-v8": "^5.0.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
