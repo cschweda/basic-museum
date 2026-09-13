@@ -1,0 +1,22 @@
+{
+  "dialect": "tiny-like",
+  "name": "Tiny-Like Fixture",
+  "year": 1980,
+  "machine": "Test",
+  "axis": "A valid dialect that does have the requested track.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "manual",
+      "verified": "manual",
+      "sources": ["Test fixture, not a real source."],
+      "note": "Fixture program."
+    }
+  ]
+}

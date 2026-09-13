@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { loadTrack } from '../server/utils/track'
+import { loadTrack, TrackNotFoundError } from '../server/utils/track'
 
 describe('loadTrack', () => {
   it('returns the five dialects in timeline order', async () => {
@@ -28,7 +28,20 @@ describe('loadTrack', () => {
     expect(tiny.lines[0].basicLine).toBe(10)
   })
 
-  it('throws for an unknown track', async () => {
-    await expect(loadTrack('no-such-track', 'public/programs')).rejects.toThrow(/no listings/)
+  it('keeps an explicit null basicLine even when the source line begins with a digit', async () => {
+    const payload = await loadTrack('number-guess', 'tests/fixtures/explicit-null-basicline')
+    expect(payload.listings[0].lines[0].basicLine).toBeNull()
+  })
+
+  it('throws a TrackNotFoundError for an unknown track', async () => {
+    const rejection = loadTrack('no-such-track', 'public/programs')
+    await expect(rejection).rejects.toThrow(/no listings/)
+    await expect(rejection).rejects.toBeInstanceOf(TrackNotFoundError)
+  })
+
+  it('surfaces a malformed manifest as something other than not-found', async () => {
+    const rejection = loadTrack('number-guess', 'tests/fixtures/malformed-manifest')
+    await expect(rejection).rejects.not.toBeInstanceOf(TrackNotFoundError)
+    await expect(rejection).rejects.toThrow(/broken/)
   })
 })

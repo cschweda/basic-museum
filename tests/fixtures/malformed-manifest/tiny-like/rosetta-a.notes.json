@@ -1,0 +1,6 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1": { "basicLine": 10, "class": "shared", "note": "Fixture line." }
+  }
+}

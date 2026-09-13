@@ -1,0 +1,6 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1": { "basicLine": null, "class": "dialect", "note": "This dialect has no line numbers. The leading 42 is part of the source text, not a line number, and the loader must not infer one from it." }
+  }
+}

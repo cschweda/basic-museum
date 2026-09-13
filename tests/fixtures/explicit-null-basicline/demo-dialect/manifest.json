@@ -1,0 +1,22 @@
+{
+  "dialect": "demo-dialect",
+  "name": "Demo Dialect",
+  "year": 1980,
+  "machine": "Test",
+  "axis": "Fixture proving an explicit null basicLine survives a digit-leading source line.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "manual",
+      "verified": "manual",
+      "sources": ["Test fixture, not a real source."],
+      "note": "Fixture program."
+    }
+  ]
+}

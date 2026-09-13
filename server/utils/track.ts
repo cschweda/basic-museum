@@ -1,17 +1,47 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { TrackLine, TrackListing, TrackPayload } from '../../shared/types/track'
+import { sourceLines, leadingLineNumber } from '../../shared/utils/basic-source'
 
 /** Timeline order. Dialects not listed here are appended by year, then slug. */
 const ORDER = ['tiny-palo-alto', 'commodore-v2', 'zx81', 'bbc', 'qbasic']
 
-function sourceLines(src: string): string[] {
-  return src.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim().length > 0)
+/**
+ * Thrown only when a track genuinely has no listings anywhere under programsDir.
+ * Distinct from every other failure (a broken manifest, a missing file) so the
+ * API route can map this one case to 404 and let anything else surface as a
+ * real error instead of a misleading "Unknown track".
+ */
+export class TrackNotFoundError extends Error {
+  constructor(track: string) {
+    super(`no listings found for track "${track}"`)
+    this.name = 'TrackNotFoundError'
+  }
 }
 
-function leadingLineNumber(line: string): number | null {
-  const m = line.trim().match(/^(\d+)\b/)
-  return m ? Number(m[1]) : null
+/** Reads and parses one dialect's manifest.json, naming itself on any failure. */
+async function readManifest(dir: string): Promise<any> {
+  const manifestPath = join(dir, 'manifest.json')
+
+  let raw: string
+  try {
+    raw = await readFile(manifestPath, 'utf8')
+  } catch (e) {
+    throw new Error(`could not read ${manifestPath}: ${(e as Error).message}`)
+  }
+
+  let manifest: any
+  try {
+    manifest = JSON.parse(raw)
+  } catch (e) {
+    throw new Error(`${manifestPath} is not valid JSON: ${(e as Error).message}`)
+  }
+
+  if (!Array.isArray(manifest?.programs)) {
+    throw new Error(`${manifestPath}: missing or invalid "programs" array`)
+  }
+
+  return manifest
 }
 
 export async function loadTrack(track: string, programsDir = 'public/programs'): Promise<TrackPayload> {
@@ -23,7 +53,7 @@ export async function loadTrack(track: string, programsDir = 'public/programs'):
 
   for (const dialect of dialects) {
     const dir = join(programsDir, dialect)
-    const manifest = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'))
+    const manifest = await readManifest(dir)
     const program = manifest.programs.find((p: any) => p.track === track)
     if (!program) continue
 
@@ -35,7 +65,7 @@ export async function loadTrack(track: string, programsDir = 'public/programs'):
       const entry = notes.lines[String(i + 1)]
       return {
         index: i + 1,
-        basicLine: entry?.basicLine ?? leadingLineNumber(t),
+        basicLine: entry && 'basicLine' in entry ? entry.basicLine : leadingLineNumber(t),
         text: t,
         class: entry.class,
         note: entry.note
@@ -57,7 +87,7 @@ export async function loadTrack(track: string, programsDir = 'public/programs'):
   }
 
   if (listings.length === 0) {
-    throw new Error(`no listings found for track "${track}"`)
+    throw new TrackNotFoundError(track)
   }
 
   listings.sort((a, b) => {

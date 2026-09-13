@@ -1,0 +1,20 @@
+{
+  "dialect": "unrelated",
+  "name": "Unrelated Fixture",
+  "year": 1980,
+  "machine": "Test",
+  "axis": "A valid dialect that does NOT have the requested track.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "other.bas",
+      "notes": "other.notes.json",
+      "title": "Other",
+      "kind": "tour",
+      "track": "other-track",
+      "source": "manual",
+      "verified": "pending",
+      "note": "Fixture whose only program is a different track, so loadTrack('number-guess', ...) must skip it without reading other.bas."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import Ajv2020 from 'ajv/dist/2020'
+import { sourceLines, leadingLineNumber } from '../shared/utils/basic-source'
 
 export interface ValidationIssue {
   file: string
@@ -24,17 +25,6 @@ async function exists(path: string): Promise<boolean> {
   } catch {
     return false
   }
-}
-
-/** Source lines, with blank lines and trailing whitespace removed from the count. */
-function sourceLines(src: string): string[] {
-  return src.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim().length > 0)
-}
-
-/** Leading BASIC line number, or null when the dialect has none (QBasic). */
-function leadingLineNumber(line: string): number | null {
-  const m = line.trim().match(/^(\d+)\b/)
-  return m ? Number(m[1]) : null
 }
 
 export async function validateAll(programsDir: string): Promise<ValidationIssue[]> {
