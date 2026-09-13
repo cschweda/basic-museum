@@ -40,7 +40,7 @@ Ordered roughly by implementation difficulty. "Core" dialects ship in Phases 1�
 | 2 | Apple Integer BASIC | 1977 | Core | 6502 | No (Apple ROM) | int16 | yes (DIM'd) | 40-col | Strings + arrays on integers only |
 | 3 | TRS-80 Level I | 1977 | Core | Z80 | No (Tandy ROM) | float (Wang's) | `A$`,`B$` only | 64-col | Tiny BASIC's mass-market descendant; abbreviations (`P.` for `PRINT`) |
 | 4 | Microsoft Altair 4K | 1975 | Core | 8080 | **Yes** — MS-released source | float32 | none (4K) | 72-col teletype | The floating-point line begins; `FOR/NEXT`, functions |
-| 5 | Commodore BASIC v2 | 1977–82 | Core | 6502 | Partial — MS 6502 BASIC (MIT) yes; Commodore KERNAL no | float40 | yes | 40-col, `READY.` | The one everyone remembers; `PEEK/POKE` culture |
+| 5 | Commodore BASIC v2 | 1979–82 | Core | 6502 | Partial — MS 6502 BASIC (MIT) yes; Commodore KERNAL no | float40 | yes | 40-col, `READY.` | The one everyone remembers; `PEEK/POKE` culture |
 | 6 | Applesoft | 1978 | Extended | 6502 | Partial — MS 6502 BASIC (MIT) yes; Apple Monitor ROM no | float40 | yes | 40-col | MS BASIC replacing Integer on the same machine (A/B demo) |
 | 7 | Atari BASIC | 1979 | Extended | 6502 | No (Atari ROM) | float (BCD) | `DIM`'d, no string arrays | 40-col | Tokenized-on-entry: syntax errors at typing time |
 | 8 | Sinclair ZX81 / Spectrum | 1981 | Extended | Z80 | **Yes** — Amstrad permits distribution | float | yes | 32-col | Single-keypress keywords; errors impossible to type |
