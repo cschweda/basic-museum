@@ -1,9 +1,32 @@
 <script setup lang="ts">
+import type { TrackPayload } from '~~/shared/types/track'
+
 const route = useRoute()
+const track = route.params.track as string
+
+const { data } = await useAsyncData<TrackPayload>(
+  `track-${track}`,
+  () => $fetch(`/api/track/${track}`)
+)
+
+const forcedOnly = ref(false)
+
+useHead({ title: 'Number Guess — one program, five dialects' })
 </script>
 
 <template>
-  <main class="p-8">
-    <h1 class="text-2xl font-bold">Track: {{ route.params.track }}</h1>
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <h1 class="text-3xl font-bold">Number Guess</h1>
+    <p class="mt-2 text-lg text-neutral-700 dark:text-neutral-300">
+      One program, five dialects, fifteen years. The target is set rather than drawn at random,
+      so every listing produces the same transcript and every difference below is pure dialect.
+    </p>
+
+    <ListingPanel
+      v-for="listing in data?.listings"
+      :key="listing.dialect"
+      :listing="listing"
+      :forced-only="forcedOnly"
+    />
   </main>
 </template>
