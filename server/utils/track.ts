@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import type { Dirent } from 'node:fs'
 import type { TrackLine, TrackListing, TrackPayload } from '../../shared/types/track'
 import { sourceLines, leadingLineNumber } from '../../shared/utils/basic-source'
 
@@ -46,8 +47,8 @@ async function readManifest(dir: string): Promise<any> {
 
 export async function loadTrack(track: string, programsDir = 'public/programs'): Promise<TrackPayload> {
   const dialects = (await readdir(programsDir, { withFileTypes: true }))
-    .filter(d => d.isDirectory())
-    .map(d => d.name)
+    .filter((d: Dirent) => d.isDirectory())
+    .map((d: Dirent) => d.name)
 
   const listings: TrackListing[] = []
 

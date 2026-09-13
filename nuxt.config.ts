@@ -4,6 +4,14 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
 
+  // Every page here is in English. Without this, axe's html-has-lang rule
+  // (WCAG 3.1.1) fails on every route — found by Task 7's a11y smoke test.
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' }
+    }
+  },
+
   // Static generation with SSR on, so routes prerender and their data is
   // baked into _payload.json. Do not set ssr: false — that would ship an
   // empty shell and lose the content from the HTML.

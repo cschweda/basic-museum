@@ -14,8 +14,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "validate": "tsx scripts/validate-manifests.ts",
+    "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "packageManager": "pnpm@10.33.4",
   "dependencies": {
