@@ -11,15 +11,15 @@ defineProps<{ forcedCount: number; totalCount: number }>()
     </h2>
     <dl class="mt-2 space-y-1 text-sm">
       <div class="flex gap-2">
-        <dt class="w-20 font-mono">· shared</dt>
+        <dt class="w-20 font-mono"><span aria-hidden="true">·</span> shared</dt>
         <dd class="text-neutral-700 dark:text-neutral-300">Substantially the same in every dialect.</dd>
       </div>
       <div class="flex gap-2">
-        <dt class="w-20 font-mono">▪ dialect</dt>
+        <dt class="w-20 font-mono"><span aria-hidden="true">▪</span> dialect</dt>
         <dd class="text-neutral-700 dark:text-neutral-300">This dialect's own way of saying the same thing.</dd>
       </div>
       <div class="flex gap-2">
-        <dt class="w-20 font-mono">█ forced</dt>
+        <dt class="w-20 font-mono"><span aria-hidden="true">█</span> forced</dt>
         <dd class="text-neutral-700 dark:text-neutral-300">Written this way only because the dialect lacked something. This is where the teaching is.</dd>
       </div>
     </dl>
