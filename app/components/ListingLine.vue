@@ -17,8 +17,7 @@ const marker = computed(() => ({ shared: '·', dialect: '▪', forced: '█' }[p
   <div class="grid gap-x-6 border-t border-neutral-200 py-1.5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] dark:border-neutral-800">
     <div class="flex gap-3 font-mono text-sm">
       <span
-        class="select-none text-neutral-400 dark:text-neutral-500"
-        :title="`${line.class} line`"
+        class="select-none text-neutral-500 dark:text-neutral-400"
         aria-hidden="true"
       >{{ marker }}</span>
       <code :class="weight" class="whitespace-pre">{{ line.text }}</code>
