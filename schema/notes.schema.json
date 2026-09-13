@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basic-museum.dev/schema/notes.schema.json",
+  "title": "Per-program line annotations",
+  "type": "object",
+  "required": ["program", "lines"],
+  "additionalProperties": false,
+  "properties": {
+    "program": { "type": "string", "pattern": "\\.bas$" },
+    "lines": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["class", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "basicLine": { "type": ["integer", "null"], "minimum": 0 },
+          "class": { "type": "string", "enum": ["shared", "dialect", "forced"] },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

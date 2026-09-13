@@ -1,0 +1,9 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1": { "basicLine": 10, "class": "shared", "note": "Assigns the value." },
+    "2": { "basicLine": 20, "class": "shared", "note": "Prints it." },
+    "3": { "basicLine": 30, "class": "dialect", "note": "END is required here." },
+    "99": { "basicLine": 30, "class": "dialect", "note": "END is required here." }
+  }
+}
