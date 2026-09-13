@@ -7,7 +7,7 @@
 
 [build]
   command = "pnpm generate"
-  publish = "dist"
+  publish = ".output/public"
 
 [build.environment]
   # Node version is also pinned in .nvmrc; keep the two in step.

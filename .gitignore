@@ -42,3 +42,6 @@ blob-report
 rom-runtime/roms/*
 !rom-runtime/roms/LICENSES.md
 !rom-runtime/roms/.gitkeep
+
+# subagent-driven-development scratch (ledger, briefs, review packages)
+.superpowers/
