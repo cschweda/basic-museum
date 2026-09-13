@@ -36,7 +36,7 @@ Ordered roughly by implementation difficulty. "Core" dialects ship in Phases 1�
 | # | Dialect | Year | Tier | CPU | ROM mode | Numbers | Strings | Terminal | Axis it demonstrates |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Dartmouth BASIC (4th ed.) | 1968 | Core | GE-635 | No (no micro) | float | yes (`A$`) | 72-col teletype | The origin as everyone copied it; `LET` mandatory; `INPUT`, strings, `DATA`; compiled feel |
-| 1 | Palo Alto Tiny BASIC | 1976 | Core | 8080 | **Yes** — PD listing, assemble ourselves | int16 | none | 72-col teletype | Minimalism; A–Z only; `@` array; overflow wraps |
+| 1 | Palo Alto Tiny BASIC | 1976 | Core | 8080 | **Yes** — PD listing, assemble ourselves | int16 | none | 72-col teletype | Minimalism; A–Z only; `@` array; overflow **errors** (`HOW?`) |
 | 2 | Apple Integer BASIC | 1977 | Core | 6502 | No (Apple ROM) | int16 | yes (DIM'd) | 40-col | Strings + arrays on integers only |
 | 3 | TRS-80 Level I | 1977 | Core | Z80 | No (Tandy ROM) | float (Wang's) | `A$`,`B$` only | 64-col | Tiny BASIC's mass-market descendant; abbreviations (`P.` for `PRINT`) |
 | 4 | Microsoft Altair 4K | 1975 | Core | 8080 | **Yes** — MS-released source | float32 | none (4K) | 72-col teletype | The floating-point line begins; `FOR/NEXT`, functions |
@@ -227,7 +227,7 @@ This is the single largest source of "does it feel real?" fidelity.
 | Model | Used by | Implementation |
 |---|---|---|
 | `int8` | MINOL | `(x & 0xFF)`, wrap silently |
-| `int16` | Tiny, Integer BASIC, NIBL | `(x << 16) >> 16`; Integer BASIC throws `*** >32767 ERR` on overflow, Tiny wraps — a quirk flag |
+| `int16` | Tiny, Integer BASIC, NIBL | `(x << 16) >> 16`. **Neither Tiny nor Integer BASIC wraps** — both raise an error, and the quirk is the wording: Tiny says `HOW?`, Integer BASIC says `*** >32767 ERR`. Silent wrapping belongs to MINOL's `int8`, not here. |
 | `float32` | Altair 4K | `Math.fround()` everywhere; 6-digit `PRINT` formatting |
 | `float40` | Commodore, Applesoft, MS 8K | Emulate MS 5-byte float: 32-bit mantissa + 8-bit exponent. Simplest faithful route: do math in JS doubles, round mantissa to 32 bits after each op, format with MS's 9-digit rules. Reproduces classic `0.1+0.2` display artifacts. |
 | `bcd` | Atari | 6-byte BCD with 10 decimal digits; implement as decimal-string math or a small BCD class. Atari's slowness is not emulated. |
@@ -347,7 +347,7 @@ What each profile needs beyond the shared engine. "Δ" = delta from the previous
 
 **0 · Dartmouth (4th ed., 1968).** Float math, `LET` required, `PRINT` with 15-char zones, `INPUT`, string variables (`A$`, no functions on them beyond comparison and `CHANGE`), `DATA/READ/RESTORE`, `DEF FN`, `GOSUB`, `DIM`, `MAT` statements (subset: `MAT PRINT`, `MAT READ`), `END` mandatory as the last line. Errors are terse compiler-style messages reported before the run (`ILLEGAL FORMULA IN 40`). Teletype throttle on. Info panel notes what the 1964 2nd edition lacked (`INPUT`, strings).
 
-**1 · Palo Alto Tiny BASIC.** int16, 26 variables, `@(n)` single array using free memory, `RND(n)`, `ABS`, `SIZE`, `INPUT` with optional prompt string, `PRINT` with `#n` width format. Error text: `WHAT?`, `HOW?`, `SORRY`. Abbreviations by `.` (`PR.`). Line length 72. This is the reference implementation for the engine; everything else is a superset or sibling.
+**1 · Palo Alto Tiny BASIC.** int16, 26 variables, `@(n)` single array using free memory, `RND(n)`, `ABS`, `SIZE`, `INPUT` with optional prompt string, `PRINT` with `#n` width format. **`FOR`/`NEXT` with optional `STEP`** — Wang added it, and it is one of PATB's most notable departures from Allison's design note. **No `THEN`**: the form is `IF <expr> <statement>`, the condition followed directly by the command it guards. `LET` is **optional** ("Implied = LET" in the manual's own abbreviation table), though period listings printed it anyway. Several statements may share a line, separated by **`;`** rather than the `:` everyone else settled on. Error text: `WHAT?` (syntax), `HOW?` (runtime — including **numeric overflow**, which errors rather than wrapping), `SORRY` (out of memory). Abbreviations by `.` (`PR.`). Line length 72. This is the reference implementation for the engine; everything else is a superset or sibling.
 
 **2 · Apple Integer BASIC.** Δ: strings (must `DIM A$(n)`, substring by `A$(3,5)`), arrays via `DIM`, `MOD`, `#` as not-equal, `TAB`, `VTAB`, `CALL`/`PEEK`/`POKE` stubbed, `AUTO`, `DEL`, and lo-res `GR`/`COLOR=`/`PLOT`/`HLIN`/`VLIN` on the block tier (§3.6). Overflow is an error (`*** >32767 ERR`), not a wrap. Prompt is `>`. Screen 40 columns; `PRINT` zones are 8 wide.
 
@@ -405,7 +405,7 @@ Directory: `public/programs/<dialect>/`, each with `manifest.json`:
 - **Graphics on every dialect**, even the ones with no graphics statements: for those, "graphical" means teletype plots and character art, which is historically honest — that *was* the graphics.
 - **Sources:** public domain (PCC, DDJ Tiny BASIC listings, *101 BASIC Computer Games* originals by Ahl are PD-adjacent but re-implement from the game description, not the listing), machine manuals' own type-in examples, or original code. Nothing lifted from copyrighted magazine listings.
 - **Length:** 10–60 lines. A visitor should be able to read the whole thing in the drawer.
-- **Annotated listings.** Each demo may carry a `notes` map of line number → one-sentence annotation ("Tiny has no `FOR`, so this counts with `GOTO`"; "`LET` is mandatory here"; "`A$(3,5)` is a substring, not an array element"). Annotations render as gutter markers in the code panel. The interesting-code test: if a line has nothing to annotate in *this* dialect, ask what it would look like in the neighbours.
+- **Annotated listings.** Each demo may carry a `notes` map of line number → one-sentence annotation ("there is no `THEN` here — the condition is followed directly by the command it guards"; "`LET` is optional in this dialect, but every listing of the period printed it"; "`A$(3,5)` is a substring, not an array element"). Annotations render as gutter markers in the code panel. The interesting-code test: if a line has nothing to annotate in *this* dialect, ask what it would look like in the neighbours.
 - **Boring is allowed.** The demo's job is to make the dialect's syntax visible, not to entertain. A loan calculator in Tiny, Integer BASIC, and BBC BASIC is three different arguments about how to structure a loop.
 - Every demo carries `kind`, and graphics demos carry `graphics: character | block | pixel`.
 - The Bridge program's "Try it in [next dialect]" button is the museum's core interaction.
@@ -422,12 +422,12 @@ Directory: `public/programs/<dialect>/`, each with `manifest.json`:
 7. Amortization schedule (Classic)
 8. **Graphics (character):** teletype sine wave plotted with `TAB` — the original computer graphic
 9. **Graphics (character):** bar chart of a `DATA` list
-10. Bridge → Tiny: uses `FOR/NEXT`; Tiny has no `FOR`
+10. Bridge → Tiny: `PRINT 1/3` gives `.333333` here and `0` in Tiny; then `LET X=40000` stops Tiny with `HOW?`. The bridge is the numeric model, not the loop — Tiny does have `FOR/NEXT`.
 
 **1 · Palo Alto Tiny BASIC (1976)**
 1. Tour — `WHAT?/HOW?/SORRY`, `PR.` abbreviations, `#` width format
 2. Number Guess with `RND` (Game)
-3. Fibonacci until overflow — watch it go negative (Math — int16 wrap)
+3. Fibonacci until overflow — the run stops with `HOW?` (Math — int16 range is an error here, not a wraparound)
 4. `@()` array bubble sort (Data)
 5. Hammurabi-lite, 20 lines (Classic)
 6. Hi-Lo with `INPUT "PROMPT"` (Game)

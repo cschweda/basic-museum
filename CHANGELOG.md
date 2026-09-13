@@ -9,6 +9,17 @@ document, `docs/basic-museum-design.md`.
 
 ## [Unreleased]
 
+### Fixed
+- **Palo Alto Tiny BASIC was described wrongly in five places in the design doc.**
+  Verified against Li-Chen Wang's own Version 3 documentation while authoring the
+  Phase 0 listings: PATB *does* have `FOR`/`NEXT` (one of Wang's most notable
+  additions), integer overflow raises `HOW?` rather than wrapping silently, there is
+  no `THEN` after `IF`, `LET` is optional rather than mandatory, `INPUT` does take a
+  prompt string, and several statements may share a line separated by `;`. Corrected
+  §2's collection table, §3.3's numeric-model table, §4's dialect entry, §5.1's
+  annotation examples, and two §5.2 catalogue demos — including a Dartmouth bridge
+  whose entire premise was that Tiny BASIC lacked `FOR`.
+
 ### Added
 - Repository scaffolding: `README.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.nvmrc`
   (Node 22), `.gitignore`, `netlify.toml`.
