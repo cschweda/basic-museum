@@ -1,13 +1,16 @@
 # Netlify configuration for BASIC Museum.
 #
-# Written ahead of the code, so treat the build block as a starting point: confirm the
-# publish directory against whatever `nuxt generate` actually emits once the app exists.
-# Nuxt writes `.output/public` and exposes it as `dist`; `dist` is what Netlify's own Nuxt
-# guidance specifies.
+# Keep publish = "dist". Nitro auto-detects the environment: locally
+# `nuxt generate` uses the `static` preset (writes .output/public,
+# merely symlinked as `dist`); on Netlify's own CI (NETLIFY=true) it
+# switches to `netlify-static` and writes straight to `dist`, including
+# the _redirects/_headers files that implement routeRules -- such as the
+# / -> /code/number-guess redirect. `.output/public` does not exist
+# under the netlify-static preset; do not substitute it here.
 
 [build]
   command = "pnpm generate"
-  publish = ".output/public"
+  publish = "dist"
 
 [build.environment]
   # Node version is also pinned in .nvmrc; keep the two in step.
