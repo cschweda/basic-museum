@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON SCOPE
-
-This MIT licence covers the code of this project: the interpreter core, the
-dialect profiles, the CPU cores, the build tooling, and the site.
-
-It does NOT cover bundled ROM images. Those are third-party works included
-only where their distribution is clearly permitted, each with its permission
-cited verbatim in rom-runtime/roms/LICENSES.md. See section 3.7 of
-docs/basic-museum-design.md. Nothing in this licence grants any right in them.
-
-The museum's own content -- the sample programs, annotations and cheat sheets
--- is offered under CC BY 4.0 so it can be lifted into teaching material.
-See section 12 of the design doc.
