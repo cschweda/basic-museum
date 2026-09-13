@@ -1,0 +1,256 @@
+# Phase 0 findings
+
+**Date:** 2026-09-13
+**Deployed:** Pending — see below.
+
+Phase 0 built `/code/number-guess`: Number Guess, the same program, written and
+annotated line by line in five BASIC dialects spanning 1976–1991. It was scoped as a
+weekend precisely so its central assumption could be tested cheaply before any
+interpreter, runtime, or ROM work was committed to. This document is that test's
+record: what was verified, what the resulting page actually shows, and what it
+leaves for you to decide.
+
+## Deployed
+
+Not yet, on purpose. Wiring the Netlify connection itself was kept out of this task —
+you asked to connect your own account, so no Netlify site was created and no deploy
+was triggered. There is no URL yet.
+
+What this task did instead was verify, twice, from a clean build, that the thing
+Netlify would deploy actually contains the museum's content rather than an empty
+shell.
+
+Netlify's build settings, already committed in `netlify.toml` and requiring no
+changes when you connect the repo:
+
+- **Build command:** `pnpm generate`
+- **Publish directory:** `dist`
+
+Two clean builds, today:
+
+1. **`rm -rf .output dist && pnpm generate`** — the plain local build. Nitro picks
+   its `static` preset: `.output/public` is written as a real directory, and `dist`
+   comes out as a symlink onto it. `grep -c "TOO LOW" .output/public/code/number-guess/index.html`
+   returned **1** — the guessing-loop text is present in the prerendered HTML
+   itself, not injected client-side after hydration.
+2. **`rm -rf .output dist && NETLIFY=true pnpm generate`** — the build Netlify's own
+   CI actually runs. Nitro switches to its `netlify-static` preset, and this time
+   `dist` is written as a real directory (there is no `.output/public` at all under
+   this preset — expected; the phase's SDD ledger records an earlier round that
+   nearly pinned the wrong directory for exactly this reason, before `netlify.toml`
+   settled on `publish = "dist"` for both cases). `dist/_redirects` reads:
+
+   ```
+   /      /code/number-guess      302
+   /* /404.html 404
+   ```
+
+   which is what makes `/` resolve on Netlify — a platform-native redirect file,
+   not a client-side route that depends on JavaScript loading first.
+   `grep -c "TOO LOW" dist/code/number-guess/index.html` again returned **1**.
+
+Both builds were deleted afterward (`rm -rf .output dist`); nothing from either is
+committed. When you do connect the repo, build 2 above is what Netlify will
+reproduce — same command, same preset, same output.
+
+## The thesis question
+
+Phase 0 exists to answer one question cheaply:
+
+> Is a column of the same program written five ways actually interesting to look at?
+
+That is not a call this document makes for you. The five listings are built and
+locally verified — Palo Alto Tiny BASIC (1976), Commodore BASIC v2 (1979), Sinclair
+ZX81 BASIC (1981), BBC BASIC (1981), and QBasic (1991), fifty-nine annotated source
+lines in total — and once you have a deployed URL, or `pnpm generate && pnpm preview`
+locally in the meantime, the honest way to answer it is to read the page the way a
+visitor would and decide for yourself. What follows is evidence to read it against,
+not a substitute for reading it.
+
+## What the filter revealed
+
+The page's one interactive device is a checkbox that filters the listings down to
+lines classed `forced` — lines where the annotation claims the dialect had no other
+way to write that statement. The counts, independently recomputed here from the
+shipped `rosetta-a.notes.json` files rather than taken on faith:
+
+| Dialect | Year | Lines | Forced |
+|---|---|---|---|
+| Palo Alto Tiny BASIC | 1976 | 13 | 5 |
+| Commodore BASIC v2 | 1979 | 9 | 0 |
+| Sinclair ZX81 BASIC | 1981 | 13 | 9 |
+| BBC BASIC | 1981 | 9 | 0 |
+| QBasic | 1991 | 15 | 0 |
+| **Total** | | **59** | **14** |
+
+Two things about that table are worth sitting with.
+
+**Three of the five dialects have zero forced lines.** Filtering to "forced" is the
+majority case producing an empty panel, not an edge case producing a thin one — the
+class-legend and filter have to handle three genuine empty states next to two
+non-empty ones every time the filter is switched on.
+
+**The ZX81, not Tiny BASIC, carries the most forced lines — nine against Tiny's
+five.** That inversion isn't incidental; it's a direct downstream consequence of
+Phase 0's own source verification. The design doc's original description of Palo
+Alto Tiny BASIC turned out to be wrong in several places once checked against
+Li-Chen Wang's own Version 3 documentation: PATB *does* have `FOR`/`NEXT` (one of
+Wang's own most notable additions to the language), and it *does* allow multiple
+statements on one line separated by `;`. Both were exactly the kind of thing the
+design doc had assumed Tiny BASIC lacked, which is what "forced" was supposed to
+measure. Once corrected, most of what looked like a hard limitation in Tiny BASIC
+turned out to be period *convention* — the four-`GOTO` loop shape is kept because
+it's how a 1976 listing idiomatically reads, not because the language leaves no
+other option. The ZX81 has no such escape hatch: one statement per program line
+really is the rule there, so its forced count is the real one.
+
+What that means for the page: it no longer argues "early languages couldn't do
+this." It argues something narrower — that the *appearance* of a constraint and the
+*fact* of one are different things, that they don't sort cleanly by age (1976 has
+fewer forced lines on this page than 1981 does), and that telling them apart took
+primary-source verification rather than intuition. Whether that reads as more
+interesting than the simpler claim it replaced, or as a messier result the filter
+now has to carry, is part of the thesis question above.
+
+## A second question, for you
+
+Over the course of this phase you raised a further question that the listings alone
+don't answer: **what is missing from it?**
+
+You already named a candidate: per-dialect history — genesis, who wrote each dialect
+and for what machine and under what constraint; dates, first release through
+obsolescence; what made each one useful, not just what it looked like; and lineage,
+what it descends from and what descended from it — written in the register of a
+long-form BYTE feature rather than an encyclopedia stub. That's no longer just a
+note: it's specified in design doc §6 (the "Dialect history panel" section) and
+slotted into the phase plan as **Phase 0.5** in §9, scoped to the same five dialects
+Phase 0 already covers, so any history panel attaches to a listing that already
+exists rather than to nothing.
+
+It's recorded here, open, rather than folded into the thesis question above, because
+it isn't the same question. The thesis question asks whether the code-only page is
+worth looking at as built. This one asks whether code-only was ever the right scope
+for what the museum is trying to do — whether a visitor who reads five annotated
+listings and nothing else comes away with the whole thing, or only the part that's
+easiest to check by machine. Phase 0 was deliberately kept to the cheaper,
+mechanically-checkable half: a note is either aligned to its source line and cited
+or it isn't, and a schema can enforce that. Dialect history is qualitatively
+different work — narrative and comparative, and, as this same phase's own Palo Alto
+Tiny BASIC corrections showed, exactly the kind of research claim that can survive
+an earlier review and still turn out to be wrong. That's why it was scoped out to
+its own phase rather than bolted on, and why the answer belongs to you rather than
+to this document: whether the code-only page already answers "where did all this
+come from," or whether it only ever answered "what did the code look like."
+
+## What this changes about the plan
+
+Doc 00 was corrected in several places during Phase 0, all recorded in
+`CHANGELOG.md` under `[0.1.0] — Phase 0` → Fixed:
+
+- **Palo Alto Tiny BASIC's description was wrong in the design doc itself**, not
+  just in a first draft of the listing. Checked against Li-Chen Wang's own Version
+  Three documentation: PATB *does* have `FOR`/`NEXT`, integer overflow raises a
+  `HOW?` error rather than wrapping silently, there's no `THEN` after `IF`, `LET` is
+  optional rather than mandatory, `INPUT` does accept a prompt string, and
+  statements may share a line separated by `;`. All five of those were exactly
+  backwards from what the design doc's collection table (§2), numeric-model table
+  (§3.3), and Tiny BASIC entry (§4) had claimed. Corrected in all three places, plus
+  §5.1's worked annotation examples and two of §5.2's catalogue demos — including a
+  Dartmouth/Tiny bridge demo whose entire premise was "Tiny BASIC has no `FOR`,"
+  which no longer held and was replaced outright with a numeric-model bridge
+  instead.
+- **Commodore BASIC v2 was dated 1977–82** in §2's collection table; 1977 is BASIC
+  1.0, and v2 didn't ship until the PET's 1979 upgrade ROMs. Corrected to 1979–82,
+  and in the shipped manifest's `year` field.
+- **The dialect history panel moved from one under-specified clause into a full
+  section** (§6), with its own phase (0.5, §9) — covered above, under "A second
+  question."
+
+The throughline across all of these: Phase 0's actual value turned out to include
+catching factual claims in the design document itself, not just producing a page.
+Every one of the Tiny BASIC corrections had been sitting in Doc 00 since at least
+v0.4 and had survived at least one design review before this phase's source
+verification caught it. That's worth carrying forward as an argument for keeping
+primary-source verification in the critical path of later phases — especially Phase
+0.5's history panels, which are researched prose rather than syntax and have no
+schema to catch a wrong claim the way `pnpm validate` catches a misaligned note.
+
+## Verification debt
+
+None of the five listings shipped `verified: "pending"` — all five manifests carry
+`"verified": "manual"`, confirmed directly against `public/programs/*/manifest.json`.
+That was the concern this section originally existed to check, and it didn't
+materialize. What follows instead is everything flagged along the way as deferred,
+minor, or accepted-but-incomplete, collected from the phase's SDD ledger
+(`.superpowers/sdd/2026-09-13-phase-0-code-track/progress.md`) so a later phase
+inherits the list rather than rediscovering it.
+
+**Content schema and validator**
+- `basicLine` is optional in the notes schema, and an *omitted* `basicLine` behaves
+  identically to an explicit `null` — so a dialect could skip the note-to-source-line
+  cross-check by leaving the field out rather than declaring it `null` on purpose.
+  No fixture currently distinguishes the two cases.
+- The validator doesn't de-duplicate a manifest's `programs[]` array — two entries
+  naming the same `.bas` file would simply have their checks run twice. Harmless
+  today, since every shipped manifest has exactly one program entry.
+
+**Loader and API route**
+- Validation/loader errors are wrapped to name the dialect and file only when
+  `manifest.json` itself fails to parse. A syntactically broken `notes.json` throws
+  a bare `SyntaxError` that names neither. The 404-vs-500 branching this depends on
+  still works correctly either way — the error isn't swallowed — only the
+  diagnostic message is incomplete for that one file. This was explicitly flagged
+  mid-phase for final-review triage, which is this document, so it's recorded
+  rather than resolved: fixing it means touching `shared/` or `server/`, outside
+  this task's scope.
+- `entry.class` and `entry.note` are read unguarded in the loader. Deliberate, not
+  an oversight — a guard would silently paper over a genuinely missing note instead
+  of surfacing it as the content defect it is — but it means a malformed notes file
+  fails loudly rather than gracefully.
+- No automated test exercises the live `GET /api/track/[track]` route handler
+  directly. Nitro's `defineEventHandler` / `getRouterParam` / `createError`
+  auto-imports aren't available outside a built Nuxt server context, and the repo
+  has no Nitro test harness. Coverage instead comes indirectly, at the
+  `loadTrack()` level, via `instanceof TrackNotFoundError`. The live route itself
+  was exercised once, by hand, while it was being built — not since, and not by CI.
+
+**Rendering**
+- One verification report claimed a grep for the literal string `"null"` on the
+  rendered page came back with zero matches, checking that no unset `basicLine`
+  value was leaking through. It actually has one match: QBasic's own citation prose
+  quotes a primary source using the word "null" ("sets string variables to null"),
+  which is correct and benign. The underlying check holds — confirmed independently
+  — but the report describing it overstated its own result, worth knowing if anyone
+  re-runs that check expecting exactly zero.
+- `tests/fixtures/manual-no-sources/` exists on disk but nothing in
+  `tests/track-loader.test.ts` references it — a loose end for whoever eventually
+  wires up coverage for a dialect that ships without citations.
+- The per-dialect sources list, inside the collapsed citation disclosure, keys its
+  `<li>` elements on array index. Harmless while the list is static; would need a
+  real key if it ever became reorderable.
+
+**End-to-end and CI**
+- The accessibility e2e spec waits on Playwright's `networkidle`, which Playwright's
+  own guidance cautions against for pages holding a persistent connection — the dev
+  server's HMR websocket, in this case. It works empirically; the spec's real
+  correctness guarantee comes from its aria-live polling assertion, not from the
+  wait condition, so this is latent fragility rather than a live bug.
+- CI does not cache Playwright's browser binaries between runs, so every run
+  reinstalls Chromium from scratch. Matches the setup this phase started from;
+  nobody has revisited it since.
+- `pnpm approve-builds` (for `esbuild` and `vue-demi`'s install scripts) has never
+  been run. Verified harmless for every command this phase actually uses —
+  `vitest`, `nuxt dev`, `nuxt generate` — but unverified for anything else that
+  might eventually depend on those packages' build steps.
+
+None of this blocked Phase 0's own verification gates — `pnpm test`, `pnpm
+validate`, `pnpm typecheck`, and `pnpm test:e2e` all pass with this list
+outstanding. It's recorded because a later phase — especially one adding a sixth
+dialect, or building the Phase 0.5 history panels — is exactly where several of
+these (the schema gaps, the unguarded loader fields, the untested route handler)
+would stop being theoretical.
+
+---
+
+That's the full record. The two questions above — is it interesting, and what's
+missing — are yours.

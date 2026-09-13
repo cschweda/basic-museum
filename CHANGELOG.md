@@ -2,12 +2,55 @@
 
 All notable changes to this project are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-this project will use [Semantic Versioning](https://semver.org/) once it ships code.
+this project uses [Semantic Versioning](https://semver.org/).
 
-While the project is design-only, entries track revisions of the master design
-document, `docs/basic-museum-design.md`.
+Project releases are dated entries below. Revisions of the master design document,
+`docs/basic-museum-design.md`, are tracked separately under
+[Design document](#design-document), keyed to that document's own version number —
+it moves ahead of, and independently from, numbered releases.
 
 ## [Unreleased]
+
+## [0.1.0] — Phase 0 — 2026-09-13
+
+**Deployed:** pending. Netlify connection is the user's to wire against their own
+account (build command `pnpm generate`, publish directory `dist`); see
+`docs/phase-0-findings.md` for the local build verification this release shipped
+with instead.
+
+### Added
+- **`/code/number-guess`** — Number Guess (Rosetta A) rendered as five complete,
+  line-by-line annotated listings spanning the collection's range: Palo Alto Tiny
+  BASIC (1976), Commodore BASIC v2 (1979), Sinclair ZX81 BASIC (1981), BBC BASIC
+  (1981) and QBasic (1991). 59 source lines in total; every line carries a note
+  classed `shared`, `dialect` or `forced` and backed by citations into primary
+  manuals. No runtime, no interpreter — the page is static and needs neither
+  (design doc §6, §9).
+- **Forced-lines filter and class legend** (`app/components/ClassLegend.vue`,
+  `app/components/ListingPanel.vue`) — a checkbox that isolates the 14 lines classed
+  `forced` across all five listings together, with an accessible live-region counter
+  and full keyboard support.
+- **Content pipeline**: a `manifest.json` / `*.notes.json` schema (`schema/`)
+  validated by Ajv (`pnpm validate`), which cross-checks every note against its
+  source line and enforces full annotation coverage; a build-time track loader
+  (`GET /api/track/[track]`) that reads `public/programs/` and feeds the prerendered
+  page.
+- **Test suites**: Vitest unit tests for the validator and loader
+  (`tests/validate-manifests.test.ts`, `tests/track-loader.test.ts`), a Playwright
+  end-to-end + axe accessibility smoke test (`tests/e2e/a11y.spec.ts`), a `vue-tsc`
+  typecheck gate (`pnpm typecheck`), and CI (`.github/workflows/ci.yml`) running all
+  of the above plus `pnpm generate` on every push and pull request.
+- **Root redirect**: `/` → `/code/number-guess` via a Nuxt route rule, realised on
+  Netlify as a `_redirects` entry (`netlify.toml`).
+- **Dialect history panel** specified in §6 — genesis, dates, description, lineage and
+  further reading per dialect, behind a slide-out, with the same citation discipline
+  the programs carry. Requested on the grounds that the museum should answer "where
+  did all this come from?" and not only "what did the code look like?". Scoped to its
+  own phase (0.5) rather than bolted onto Phase 0.
+- Repository scaffolding: `README.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.nvmrc`
+  (Node 22), `.gitignore`, `netlify.toml`.
+- `.gitignore` refuses `rom-runtime/roms/*` by default, so a ROM image cannot be
+  committed before its licence is verified and recorded (design doc §3.7).
 
 ### Fixed
 - **Palo Alto Tiny BASIC was described wrongly in five places in the design doc.**
@@ -18,18 +61,12 @@ document, `docs/basic-museum-design.md`.
   prompt string, and several statements may share a line separated by `;`. Corrected
   §2's collection table, §3.3's numeric-model table, §4's dialect entry, §5.1's
   annotation examples, and two §5.2 catalogue demos — including a Dartmouth bridge
-  whose entire premise was that Tiny BASIC lacked `FOR`.
-
-### Added
-- **Dialect history panel** specified in §6 — genesis, dates, description, lineage and
-  further reading per dialect, behind a slide-out, with the same citation discipline
-  the programs carry. Requested on the grounds that the museum should answer "where
-  did all this come from?" and not only "what did the code look like?". Scoped to its
-  own phase rather than bolted onto Phase 0.
-- Repository scaffolding: `README.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.nvmrc`
-  (Node 22), `.gitignore`, `netlify.toml`.
-- `.gitignore` refuses `rom-runtime/roms/*` by default, so a ROM image cannot be
-  committed before its licence is verified and recorded (design doc §3.7).
+  whose entire premise was that Tiny BASIC lacked `FOR`. Consequently the page's own
+  forced-lines filter argues something subtler than "early languages couldn't do
+  this": see `docs/phase-0-findings.md`, "What the filter revealed".
+- **Commodore BASIC v2 was dated 1977–82 in the design doc's collection table.** 1977
+  is BASIC 1.0; v2 shipped on the PET's 1979 upgrade ROMs. Corrected to 1979–82 (§2)
+  and in the shipped manifest's `year` field.
 
 ## Design document
 

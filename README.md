@@ -4,8 +4,13 @@ A hands-on, browser-based teaching and study tool for early BASIC dialects. Pick
 flavour, read an annotated listing, run it on a faithful reimplementation — or flip a
 switch and run the same listing on the real ROM.
 
-**Status: design only.** No code yet. The whole project currently lives in
-[`docs/basic-museum-design.md`](docs/basic-museum-design.md) (Doc 00, v0.5).
+**Status: Phase 0 shipped.** `/code/number-guess` renders Number Guess in five
+annotated BASIC dialects as a static page — no runtime, no interpreter, just source
+and citations. The production build is verified locally; the Netlify connection is
+the user's to wire, so the deployed URL is still pending. Full design in
+[`docs/basic-museum-design.md`](docs/basic-museum-design.md) (Doc 00, v0.5); what
+Phase 0 established and left open is recorded in
+[`docs/phase-0-findings.md`](docs/phase-0-findings.md).
 
 ## The idea
 
@@ -38,22 +43,29 @@ Full table with year, CPU, numeric model, ROM availability and what each one tea
 ## Stack
 
 Nuxt 4 · Nuxt UI v4 · TypeScript · pnpm · static generation → Netlify.
-Entirely client-side. No backend, no database.
+Entirely client-side at runtime. No backend, no database.
+
+Tested with Vitest (unit), Playwright + axe-core (end-to-end and accessibility), and
+`vue-tsc` (typecheck) — all real dependencies as of Phase 0, wired into CI
+(`.github/workflows/ci.yml`), not aspirations.
 
 Node 22 (see `.nvmrc`). Nuxt 4 requires Node 20.19+ or 22.12+.
 
-## Planned phases
+## Phases
 
-| Phase | What it is |
-|---|---|
-| **0** | `/code/[track]`: Rosetta A annotated in five dialects. Static. No runtime at all. |
-| **1a** | `Runtime` contract, museum engine, entry-mode layer, Tiny BASIC, Terminal, CI. |
-| **1b** | The ROM runtime: 8080 core, serial console, build-time assembler, Tiny BASIC ROM. |
-| 2–8 | Profiles, entry modes, graphics tiers, more ROMs, `/compare`, polish. |
+| Phase | What it is | Status |
+|---|---|---|
+| **0** | `/code/number-guess`: Rosetta A annotated in five dialects. Static. No runtime at all. | **Shipped.** Netlify deploy pending. |
+| **0.5** | Per-dialect history panels — genesis, dates, lineage, further reading — for the same five dialects, BYTE-feature length. | Planned |
+| **1a** | `Runtime` contract, museum engine, entry-mode layer, Tiny BASIC, Terminal, CI. | Planned |
+| **1b** | The ROM runtime: 8080 core, serial console, build-time assembler, Tiny BASIC ROM. | Planned |
+| 2–8 | Profiles, entry modes, graphics tiers, more ROMs, `/compare`, polish. | Planned |
 
-Phase 0 exists to test the project's central assumption cheaply: that a column of the
-same program in five dialects is actually interesting to look at. If it isn't, that is
-the least expensive important thing this repo could learn.
+Phase 0 existed to test the project's central assumption cheaply: that a column of
+the same program in five dialects is actually interesting to look at. That question
+— and a second one it raised, about what the listings alone leave out — is recorded
+in [`docs/phase-0-findings.md`](docs/phase-0-findings.md), open rather than answered
+here.
 
 ## On ROMs
 
