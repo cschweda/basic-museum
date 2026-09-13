@@ -21,6 +21,11 @@ document, `docs/basic-museum-design.md`.
   whose entire premise was that Tiny BASIC lacked `FOR`.
 
 ### Added
+- **Dialect history panel** specified in §6 — genesis, dates, description, lineage and
+  further reading per dialect, behind a slide-out, with the same citation discipline
+  the programs carry. Requested on the grounds that the museum should answer "where
+  did all this come from?" and not only "what did the code look like?". Scoped to its
+  own phase rather than bolted onto Phase 0.
 - Repository scaffolding: `README.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.nvmrc`
   (Node 22), `.gitignore`, `netlify.toml`.
 - `.gitignore` refuses `rom-runtime/roms/*` by default, so a ROM image cannot be
