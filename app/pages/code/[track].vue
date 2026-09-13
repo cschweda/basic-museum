@@ -11,6 +11,13 @@ const { data } = await useAsyncData<TrackPayload>(
 
 const forcedOnly = ref(false)
 
+const totalCount = computed(() =>
+  data.value?.listings.reduce((n, l) => n + l.lines.length, 0) ?? 0
+)
+const forcedCount = computed(() =>
+  data.value?.listings.reduce((n, l) => n + l.lines.filter(x => x.class === 'forced').length, 0) ?? 0
+)
+
 useHead({ title: 'Number Guess — one program, five dialects' })
 </script>
 
@@ -21,6 +28,8 @@ useHead({ title: 'Number Guess — one program, five dialects' })
       One program, five dialects, fifteen years. The target is set rather than drawn at random,
       so every listing produces the same transcript and every difference below is pure dialect.
     </p>
+
+    <ClassLegend v-model="forcedOnly" :forced-count="forcedCount" :total-count="totalCount" />
 
     <ListingPanel
       v-for="listing in data?.listings"
