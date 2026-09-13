@@ -66,7 +66,48 @@ with instead.
   this": see `docs/phase-0-findings.md`, "What the filter revealed".
 - **Commodore BASIC v2 was dated 1977–82 in the design doc's collection table.** 1977
   is BASIC 1.0; v2 shipped on the PET's 1979 upgrade ROMs. Corrected to 1979–82 (§2)
-  and in the shipped manifest's `year` field.
+  and in the shipped manifest's `year` field, in §5.2's catalogue heading, and in the
+  phase's own spec and plan, which had all kept the original date.
+- **The page asserted something its own listings disprove.** The lede claimed "every
+  listing produces the same transcript and every difference below is pure dialect",
+  and Tiny BASIC's first note claimed the injected target "is what makes all five
+  transcripts identical". Three listings print `TOO LOW`; BBC BASIC and QBasic print
+  `Too low`. Both claims now say what is true — same program, same exchange in the
+  same order, differences in presentation that are themselves dialect facts — and the
+  case difference, previously the most visible thing on the page and the only visible
+  difference with no note against it, is annotated where it occurs in all four
+  dialects it touches, sourced to Wang's own interpreter source, the C64
+  Programmer's Reference Guide's two character sets, the ZX81 manual's Appendix A and
+  the BBC User Guide's keyboard section.
+- **`shared` lines do not recede by font weight.** Task 5 measured `font-normal` and
+  `font-medium` rendering byte-identical in this monospace stack (Menlo ships no
+  Medium face) and the review reproduced it; the finding lived only in the SDD ledger
+  while the component comment, the spec and the plan all still asserted the weight
+  mechanism. Corrected in all four places: `shared` recedes by colour and by the
+  marker glyph, which makes the marker load-bearing for WCAG 1.4.1 rather than
+  decorative, and it must not be removed as redundant.
+- **`package.json` declared `"license": "ISC"`** while `LICENSE`, `README.md` and this
+  file all say MIT — and npm and GitHub read the `package.json` field. Corrected, along
+  with the `description`, `author` and `keywords` fields left at `pnpm init` defaults
+  and a `main: "index.js"` pointing at a file that does not exist.
+- **Two schema fields that Phase 1a would otherwise have backfilled across seventeen
+  manifests.** `basicLine` is now `required` in the notes schema (optional meant an
+  omission was indistinguishable from an explicit `null`, which silently disabled the
+  only mechanical check that a note describes the line it sits on), and `parity` is now
+  required on programs whose `kind` is `rosetta-a` or `rosetta-b`, which is what Doc 00
+  §5.3 has always said and nothing enforced.
+- **Notes-file failures named neither the dialect nor the file.** The loader had a
+  hand-written manifest reader that existed solely to name its path on failure, then
+  parsed the notes file bare three lines later. Both now go through one `readJson()`
+  helper and the note-to-line mapping carries the notes path on its throw. The
+  unguarded `entry.class` read is deliberately kept — a guard would mask a real content
+  defect — it simply says which file to open now.
+- **The publish directory was documented as `.output/public` in the phase plan**, in
+  both the Global Constraints and the Netlify connection step a reader follows by hand.
+  It is `dist`: a local build uses Nitro's `static` preset and writes `.output/public`
+  with `dist` as a symlink onto it, while Netlify CI uses `netlify-static` and writes a
+  real `dist` and no `.output/public` at all, so `dist` is the only value correct in
+  both. `netlify.toml` and the spec already had it right.
 
 ## Design document
 

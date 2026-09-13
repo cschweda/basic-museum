@@ -191,6 +191,35 @@ primary-source verification in the critical path of later phases — especially 
 0.5's history panels, which are researched prose rather than syntax and have no
 schema to catch a wrong claim the way `pnpm validate` catches a misaligned note.
 
+## Don't break this
+
+One result from this phase is load-bearing for the page's accessibility and is
+unusually easy to undo by accident, because undoing it looks like a simplification.
+It is stated here, in the document a later phase actually reads, rather than left in
+the SDD ledger where it was found.
+
+**The class marker glyph — `·` for `shared`, `▪` for `dialect`, `█` for `forced` — is
+not decoration, and must not be removed as redundant.**
+
+Task 5 measured ink coverage at the page's real computed fonts rather than eyeballing
+a screenshot, and the task's review reproduced the result independently (`fc-scan` on
+`Menlo.ttc` lists a Regular face and a Bold face and nothing between; a from-scratch
+canvas rasterisation gave byte-identical output at weights 400 and 500, and +34.5% ink
+at 600). `font-normal` and `font-medium` therefore render **identically** in this
+monospace stack. The consequence:
+
+- **`shared` vs `dialect`** is carried by colour and by the marker glyph. Not by
+  weight — there is no weight difference to carry it. Delete the marker and this
+  boundary rests on colour alone for sighted users, which is a WCAG 1.4.1 (Use of
+  Colour) failure, not merely a contrast question.
+- **`dialect` vs `forced`** is where font weight does real work, and the only place:
+  those two share a text colour, and 500 → 600 is a genuine jump.
+
+The spec and the plan both originally stated the mechanism as "`shared` recedes by
+weight"; so did the comment in `app/components/ListingLine.vue`, which is the line a
+Phase 2 maintainer would read before concluding the marker was safe to drop. All three
+have been corrected to say what actually carries each boundary.
+
 ## Verification debt
 
 None of the five listings shipped `verified: "pending"` — all five manifests carry
@@ -207,27 +236,60 @@ question of attribution, not an open one of behavior — there's nothing in it f
 later phase to act on, unlike everything that follows.
 
 **Content schema and validator**
-- `basicLine` is optional in the notes schema, and an *omitted* `basicLine` behaves
-  identically to an explicit `null` — so a dialect could skip the note-to-source-line
-  cross-check by leaving the field out rather than declaring it `null` on purpose.
-  No fixture currently distinguishes the two cases.
+- *Closed in final review.* `basicLine` was optional in the notes schema, and an
+  *omitted* `basicLine` behaved identically to an explicit `null` — so a dialect
+  could have skipped the note-to-source-line cross-check by leaving the field out
+  rather than declaring it `null` on purpose. It is now `required`. All five shipped
+  files already passed (QBasic declares `null` throughout, which is the honest way to
+  say "this dialect has no line numbers").
+- *Closed in final review.* Nothing enforced the `parity` field that Doc 00 §5.3
+  requires on every Rosetta listing; all five declared it by hand. The manifest schema
+  now requires it conditionally, on `kind: "rosetta-a"` and `kind: "rosetta-b"` only,
+  so Phase 1a inherits the contract across seventeen manifests instead of backfilling
+  it. Other kinds are unaffected. (What `parity: "strict"` *means* is a separate and
+  still-open question — see "Parity", below.)
 - The validator doesn't de-duplicate a manifest's `programs[]` array — two entries
   naming the same `.bas` file would simply have their checks run twice. Harmless
   today, since every shipped manifest has exactly one program entry.
 
+**Parity — an inherited decision for Phase 1a, not a bug in Phase 0**
+- All five manifests declare `parity: "strict"`. Doc 00 §5.3 defines `strict` as: the
+  transcript, run in its own dialect against the same scripted input, must match the
+  reference *exactly*, "normalised only for the dialect's prompt string and `PRINT`
+  number spacing (both dialect facts)". The five listings as shipped do not meet that
+  as written. Three of them print `TOO LOW` and `CORRECT IN 3 GUESSES`; BBC BASIC and
+  QBasic print `Too low` and `Correct in 3 guesses`. Letter case is neither a prompt
+  string nor numeric spacing, so Phase 1a's cross-dialect parity matrix will fail on
+  all five the first time it runs.
+- Nothing is actually broken today: there is no reference transcript in the repo and
+  no runtime to produce one, so `parity: "strict"` is a promise made ahead of the
+  machinery that would check it. Phase 1a has to settle it one of two ways, and both
+  are Doc 00 changes rather than content changes, which is why Phase 0 does not pick.
+  Either (a) widen §5.3's normalisation to cover letter case — defensible, because the
+  case difference *is* a dialect fact of exactly the kind the existing two carve-outs
+  admit: the 1976 teletype prints the 64-character ASCII subset, the ZX81's character
+  set is 64 glyphs with no lower case in it, and the Commodore's lower case lives in a
+  second character set you have to switch to; or (b) re-declare the affected listings
+  `annotated`, with that one sentence as the stated reason, and let CI assert that
+  difference and no other. Whichever is chosen applies to seventeen dialects, not five.
+- The page itself no longer claims otherwise. An earlier lede said "every listing
+  produces the same transcript", and Tiny BASIC's first note said the injected target
+  "is what makes all five transcripts identical". Both were false against the repo's
+  own listings and were corrected in final review; the case difference is now
+  annotated where it occurs, in all four dialects it touches.
+
 **Loader and API route**
-- Validation/loader errors are wrapped to name the dialect and file only when
-  `manifest.json` itself fails to parse. A syntactically broken `notes.json` throws
-  a bare `SyntaxError` that names neither. The 404-vs-500 branching this depends on
-  still works correctly either way — the error isn't swallowed — only the
-  diagnostic message is incomplete for that one file. This was explicitly flagged
-  mid-phase for final-review triage, which is this document, so it's recorded
-  rather than resolved: fixing it means touching `shared/` or `server/`, outside
-  this task's scope.
-- `entry.class` and `entry.note` are read unguarded in the loader. Deliberate, not
-  an oversight — a guard would silently paper over a genuinely missing note instead
-  of surfacing it as the content defect it is — but it means a malformed notes file
-  fails loudly rather than gracefully.
+- *Closed in final review.* Loader errors named the dialect and file only when
+  `manifest.json` itself failed to parse; a syntactically broken `notes.json` threw a
+  bare `SyntaxError` naming neither, and so did the missing-entry `TypeError`. Both
+  files now go through one `readJson()` helper, and the note-to-line mapping is
+  wrapped so its throw carries the notes path. Two tests cover it. This mattered more
+  than its size suggests: authoring across seventeen dialects, a build failure's first
+  question is always "which one?", and it could not answer.
+- `entry.class` and `entry.note` are still read unguarded in the loader. Deliberate,
+  not an oversight — a guard would silently paper over a genuinely missing note
+  instead of surfacing it as the content defect it is. The fix above did not add one:
+  the same `TypeError` is still thrown, it just says which file to open now.
 - No automated test exercises the live `GET /api/track/[track]` route handler
   directly. Nitro's `defineEventHandler` / `getRouterParam` / `createError`
   auto-imports aren't available outside a built Nuxt server context, and the repo
@@ -243,9 +305,18 @@ later phase to act on, unlike everything that follows.
   which is correct and benign. The underlying check holds — confirmed independently
   — but the report describing it overstated its own result, worth knowing if anyone
   re-runs that check expecting exactly zero.
-- `tests/fixtures/manual-no-sources/` exists on disk but nothing in
-  `tests/track-loader.test.ts` references it — a loose end for whoever eventually
-  wires up coverage for a dialect that ships without citations.
+- Two fixtures on disk assert nothing. `tests/fixtures/malformed-manifest/tiny-like/`
+  and `tests/fixtures/malformed-manifest/unrelated/` are never reached:
+  `tests/track-loader.test.ts:43` passes only the parent directory, `loadTrack`
+  iterates `readdir` output unsorted, and `broken/` throws before either sibling is
+  visited (`readdir` returns `broken`, `tiny-like`, `unrelated` in that order here).
+  `unrelated/` also names an `other.bas` that does not exist on disk, which
+  `pnpm validate` reports if you point it at that directory. Recorded, not fixed —
+  the test they sit under already asserts the one thing it exists to assert, and
+  writing new tests for two fixtures is not what a later phase needs from this list.
+  (An earlier draft of this item said `tests/fixtures/manual-no-sources/` was
+  referenced nowhere. That was wrong: it is a *validator* fixture, used at
+  `tests/validate-manifests.test.ts:26`, which is the right file for it.)
 - The per-dialect sources list, inside the collapsed citation disclosure, keys its
   `<li>` elements on array index. Harmless while the list is static; would need a
   real key if it ever became reorderable.

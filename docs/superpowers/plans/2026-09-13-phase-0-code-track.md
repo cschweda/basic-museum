@@ -16,12 +16,12 @@ Every task's requirements implicitly include this section.
 
 - **Node 22** (`.nvmrc` already pins `22`). Nuxt 4 requires Node 20.19+ or 22.12+.
 - **pnpm** is the package manager. Never run `npm install` in this repo.
-- **Static generation.** `nuxt generate` output is `.output/public` — **not** `dist`.
+- **Static generation. The publish directory is `dist` — *not* `.output/public`.** Verified empirically by building both ways. Nitro picks its preset from the environment: a local `pnpm generate` uses `static` and writes `.output/public`, leaving `dist` as a symlink onto it; Netlify CI (`NETLIFY=true`) uses `netlify-static` and writes a real `dist` with no `.output/public` at all. `dist` is therefore the only value that resolves in both, and it is what `netlify.toml` already sets.
 - **Content lives exactly once**, in `public/programs/<dialect>/`. Never create a second copy under `content/` or `assets/`.
 - **Notes keys are 1-based source line indices, not BASIC line numbers.** QBasic has no line numbers. `basicLine` is `null` where the dialect has none.
 - **Every source line of a Rosetta listing carries a note and a class.** This is enforced by the validator; a listing with an unannotated line fails the build.
 - **Notes are never hover-only.** They render in a gutter on wide screens and inline on narrow. Hover fails on touch and for keyboard.
-- **`shared` lines recede by font weight and never by dropping below 4.5:1 contrast.** Doc 00 §7 applies here.
+- **`shared` lines recede by colour and by the marker glyph, and never by dropping below 4.5:1 contrast.** Doc 00 §7 applies here. Measured in Task 5 and confirmed independently in its review: `font-normal` (400) and `font-medium` (500) render byte-identical in this monospace stack, because Menlo/SF Mono ship no Medium face. Font weight therefore separates only `dialect` from `forced` (which share a colour), and the marker glyph is load-bearing for WCAG 1.4.1 (Use of Colour) on the `shared`/`dialect` boundary — not decoration, and not to be removed as redundant.
 - **`class` is one of `shared | dialect | forced`.** No other values.
 - **`verified` is one of `manual | emulator | pending`.** `manual` requires a non-empty `sources` array.
 - Dialect slugs, fixed: `tiny-palo-alto`, `commodore-v2`, `zx81`, `bbc`, `qbasic`. Render order is that order (timeline order).
@@ -803,7 +803,7 @@ Set `"verified": "manual"` and add `sources` if Step 1 confirmed the syntax.
 {
   "dialect": "commodore-v2",
   "name": "Commodore BASIC v2",
-  "year": 1977,
+  "year": 1979,
   "machine": "MOS 6502",
   "axis": "The one everyone remembers; Microsoft float40 under a friendly surface.",
   "complete": false,
@@ -1297,7 +1297,12 @@ import type { TrackLine } from '~~/shared/types/track'
 
 const props = defineProps<{ line: TrackLine }>()
 
-// shared recedes by weight, never by dropping below 4.5:1 contrast.
+// Measured, not assumed: font-normal (400) and font-medium (500) render
+// byte-identical in this mono stack (no Medium face in Menlo/SF Mono), so
+// shared recedes from dialect by colour and by the marker glyph, not by
+// weight -- which makes the marker load-bearing for WCAG 1.4.1, not
+// decorative. Weight carries only dialect vs forced. All three stay
+// above 4.5:1 in both themes.
 const weight = computed(() => ({
   shared: 'font-normal text-neutral-600 dark:text-neutral-400',
   dialect: 'font-medium text-neutral-900 dark:text-neutral-100',
@@ -1679,7 +1684,9 @@ Expected: at least 1.
 
 - [ ] **Step 2: Connect the repo to Netlify and deploy**
 
-In the Netlify UI, add a new site from the `cschweda/basic-museum` GitHub repo. `netlify.toml` supplies the build command and publish directory, so accept the detected settings and confirm they read `pnpm generate` and `.output/public`.
+In the Netlify UI, add a new site from the `cschweda/basic-museum` GitHub repo. `netlify.toml` supplies the build command and publish directory, so accept the detected settings and confirm they read `pnpm generate` and `dist`.
+
+**Not `.output/public`.** Nitro switches presets under `NETLIFY=true`: the local build you just ran used the `static` preset and wrote `.output/public` with `dist` as a symlink onto it, while Netlify's own build uses `netlify-static` and writes a real `dist` with no `.output/public` at all. `dist` is the only value correct in both, which is why `netlify.toml` sets it. Setting `.output/public` here deploys an empty site.
 
 Trigger a deploy and wait for it to finish.
 

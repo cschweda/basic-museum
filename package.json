@@ -1,11 +1,15 @@
 {
   "name": "basic-museum",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "description": "A museum of BASIC dialects: one program, written and annotated line by line in every BASIC worth reading.",
+  "keywords": [
+    "basic",
+    "retrocomputing",
+    "computer-history",
+    "nuxt"
+  ],
+  "author": "cschweda",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",

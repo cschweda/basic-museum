@@ -482,7 +482,7 @@ Directory: `public/programs/<dialect>/`, each with `manifest.json`:
 9. **Graphics (character):** Christmas tree of `*` with a random-ornament pass
 10. Bridge → Commodore: `PRINT "HI"` — fine — then `A$="HI"` — `SN ERROR` in 4K, works in 8K/Commodore (offers 8K sub-profile too)
 
-**5 · Commodore BASIC v2 (1977–82)**
+**5 · Commodore BASIC v2 (1979–82)**
 1. Tour — `READY.`, `?SYNTAX  ERROR`, screen editing, `{CLR}`
 2. Hunt the Wumpus (Classic)
 3. `LEFT$/MID$/RIGHT$` palindrome checker (Data)

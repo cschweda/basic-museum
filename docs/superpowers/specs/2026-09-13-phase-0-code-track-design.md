@@ -40,7 +40,7 @@ Timeline order, which is also render order:
 | Slug | Dialect | Year | Axis (from Doc 00 §2) |
 |---|---|---|---|
 | `tiny-palo-alto` | Palo Alto Tiny BASIC | 1976 | Minimalism; A–Z only; int16 |
-| `commodore-v2` | Commodore BASIC v2 | 1977 | The one everyone remembers |
+| `commodore-v2` | Commodore BASIC v2 | 1979 | The one everyone remembers |
 | `zx81` | Sinclair ZX81 | 1981 | Single-keypress keywords |
 | `bbc` | BBC BASIC | 1981 | Structured: `PROC`, `REPEAT/UNTIL` |
 | `qbasic` | QBasic | 1991 | No line numbers; `SUB`/`FUNCTION` |
@@ -140,7 +140,9 @@ Per dialect panel, in timeline order:
 
 **Notes are never hover-only.** Hover fails on touch and for keyboard, and this is a page whose entire purpose is reading.
 
-**`shared` lines recede by weight, not by dropping below 4.5:1.** Doc 00 §7 applies to the first page as much as the seventeenth.
+**`shared` lines recede by colour and by the marker glyph, not by dropping below 4.5:1.** Doc 00 §7 applies to the first page as much as the seventeenth.
+
+An earlier draft of this line said `shared` recedes *by weight*. Phase 0 measured it and it does not: `font-normal` (400) and `font-medium` (500) render byte-identical in this monospace stack, because Menlo/SF Mono ship no Medium face (confirmed twice — ink-coverage rasterisation at the page's real computed fonts, and `fc-scan` on `Menlo.ttc`, which lists Regular and Bold and nothing between). Font weight therefore separates only `dialect` from `forced`, which share a colour; the `shared`/`dialect` boundary rests on colour and on the marker glyph alone. **That makes the marker load-bearing for WCAG 1.4.1 (Use of Colour), not decoration — it must not be removed as redundant.**
 
 **One interactive element: a "forced lines only" filter.** This is what converts five listings into *the differences between five listings*, which is the thing Phase 0 exists to test. It is a plain toggle, operable by keyboard, with the filtered state announced. Everything else on the page is static.
 
