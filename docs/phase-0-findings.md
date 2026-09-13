@@ -91,26 +91,42 @@ class-legend and filter have to handle three genuine empty states next to two
 non-empty ones every time the filter is switched on.
 
 **The ZX81, not Tiny BASIC, carries the most forced lines — nine against Tiny's
-five.** That inversion isn't incidental; it's a direct downstream consequence of
-Phase 0's own source verification. The design doc's original description of Palo
+five.** That gap traces back to Phase 0's own source verification, but not in the
+sweeping way it might first suggest. The design doc's original description of Palo
 Alto Tiny BASIC turned out to be wrong in several places once checked against
-Li-Chen Wang's own Version 3 documentation: PATB *does* have `FOR`/`NEXT` (one of
-Wang's own most notable additions to the language), and it *does* allow multiple
-statements on one line separated by `;`. Both were exactly the kind of thing the
-design doc had assumed Tiny BASIC lacked, which is what "forced" was supposed to
-measure. Once corrected, most of what looked like a hard limitation in Tiny BASIC
-turned out to be period *convention* — the four-`GOTO` loop shape is kept because
-it's how a 1976 listing idiomatically reads, not because the language leaves no
-other option. The ZX81 has no such escape hatch: one statement per program line
-really is the rule there, so its forced count is the real one.
+Li-Chen Wang's own Version 3 documentation: PATB *does* have `FOR`/`NEXT`, and it
+*does* allow multiple statements on one line separated by `;`. Neither correction
+touches most of what makes this listing's jumps forced. `FOR`/`NEXT` existing
+changes nothing here — a loop that repeats until the player guesses correctly is
+not a counted loop, so `FOR` was never on the table regardless of whether the
+language has it, and the listing's own note on basicLine 110 says as much. The
+lines that actually carry the jumps — basicLine 60 (`IF` with no `THEN`), 70 (its
+mirror, standing in for the `ELSE` the language doesn't have), 110 and 130 (`GOTO`
+closing the loop by hand) — are still classed `forced`, correction or no
+correction, because what makes them forced was never in question.
+
+What the `;` correction *does* explain is narrower and more concrete: why the two
+`PRINT` lines that report the guess, at basicLine 100 and 120, are correctly
+classed `dialect` rather than `forced`. Each could have been folded onto its `IF`
+line with a semicolon; the listing puts them past the end of the program instead
+because that's where listings of the period put them, not because Tiny BASIC
+leaves nowhere else. The ZX81 has no such option at its equivalent lines — one
+statement per program line really is the rule there, and its own notes call the
+identical placement "genuinely forced rather than conventional." That contrast, on
+exactly two lines out of fifty-nine, is the real convention-versus-constraint
+finding this phase produced.
 
 What that means for the page: it no longer argues "early languages couldn't do
-this." It argues something narrower — that the *appearance* of a constraint and the
-*fact* of one are different things, that they don't sort cleanly by age (1976 has
-fewer forced lines on this page than 1981 does), and that telling them apart took
-primary-source verification rather than intuition. Whether that reads as more
-interesting than the simpler claim it replaced, or as a messier result the filter
-now has to carry, is part of the thesis question above.
+this," but it also doesn't argue the opposite — that Tiny BASIC's constraints
+turned out not to matter once checked. Being wrong about a language's capabilities
+in five ways changed the *explanation* for nearly everything in this listing — why
+there's no `THEN`, why the jumps happen, why the branch targets sit where they do
+— while changing what the listing is actually forced to look like in exactly two
+places. That's worth recording on its own terms: correcting a design doc's factual
+errors about a dialect does not automatically make the resulting program less
+constrained. Whether that narrower, more qualified claim reads as more interesting
+than the sweeping one it replaces, or as a messier result the filter now has to
+carry, is part of the thesis question above.
 
 ## A second question, for you
 
@@ -183,7 +199,12 @@ That was the concern this section originally existed to check, and it didn't
 materialize. What follows instead is everything flagged along the way as deferred,
 minor, or accepted-but-incomplete, collected from the phase's SDD ledger
 (`.superpowers/sdd/2026-09-13-phase-0-code-track/progress.md`) so a later phase
-inherits the list rather than rediscovering it.
+inherits the list rather than rediscovering it. One item logged in that ledger
+with the same "minor (deferred)" tag is deliberately left out below: a note that
+the `.gitignore` line ignoring `.superpowers/` was the controller's own setup edit
+swept in by a broad `git add`, not scope creep by an implementer. It's a closed
+question of attribution, not an open one of behavior — there's nothing in it for a
+later phase to act on, unlike everything that follows.
 
 **Content schema and validator**
 - `basicLine` is optional in the notes schema, and an *omitted* `basicLine` behaves
