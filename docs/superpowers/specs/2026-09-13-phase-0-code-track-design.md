@@ -24,6 +24,7 @@ It has two secondary purposes, both real:
 
 - Nuxt 4 + Nuxt UI v4 application scaffold, TypeScript, pnpm, static generation.
 - One page: `/code/[track]`, with one track (`number-guess`) populated.
+- A one-line root redirect so the deployed URL lands somewhere (§5).
 - Rosetta A (Number Guess) in five dialects, each with a full annotation file.
 - `manifest.json` schema (JSON Schema 2020-12) and a validator with tests.
 - Netlify deploy wired and verified.
@@ -145,6 +146,12 @@ Per dialect panel, in timeline order:
 
 A legend explains the three classes and is visible without interaction.
 
+### The root route
+
+Phase 0 builds exactly one page, so the deployed root would 404 — a poor thing to hand a reviewer. `nuxt.config.ts` carries `routeRules: { '/': { redirect: '/code/number-guess' } }`.
+
+This is a redirect and **not** a placeholder landing page: Doc 00 §6 specifies `/` as the timeline strip, which is out of scope here, and a stub would be scope creep that someone later has to recognise as a stub and delete. One line, deleted in the phase that builds the real landing page.
+
 The layout is expected to change once it renders — this section specifies behaviour and constraints, not final visual design.
 
 ## 6. Build and data flow
@@ -194,7 +201,7 @@ Rather than weaken the rule, it activates per-dialect behind `"complete": true` 
 
 Phase 0 is done when:
 
-1. `/code/number-guess` renders five annotated listings and deploys to Netlify from a real build.
+1. `/code/number-guess` renders five annotated listings and deploys to Netlify from a real build, and the deployed root redirects to it rather than 404ing.
 2. `pnpm validate` passes, and demonstrably fails on each of the four broken fixtures.
 3. Every line of every Rosetta listing carries a note and a class.
 4. Each listing states its `verified` status on the page.
