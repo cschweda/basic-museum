@@ -1,0 +1,25 @@
+{
+  "dialect": "tiny-palo-alto",
+  "name": "Palo Alto Tiny BASIC",
+  "year": 1976,
+  "machine": "Intel 8080",
+  "axis": "Minimalism; twenty-six variables and one array; integers that stop the program rather than wrap.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "original",
+      "verified": "manual",
+      "sources": [
+        "Li-Chen Wang, \"Palo Alto Tiny BASIC, Version Three\", PCC's Reference Book of Personal and Home Computing (People's Computer Company, 1977) — sections IF COMMAND (\"Note that the word 'THEN' is not used\"), PRINT COMMAND (comma-separated items; eight-column numeric field; # width format), INPUT COMMAND, LET COMMAND, STOP COMMAND, STATEMENTS (semicolon separator; GOTO/STOP/RETURN must end a statement), ABBREVIATION AND BLANKS (\"Implied = LET\"), ARITHMETIC AND COMPARE OPERATORS, ERROR REPORT (HOW? on overflow): https://github.com/pvmm/tinybasic/blob/main/doc/Palo%20Alto%20Tiny%20BASIC%20Version%203.pdf",
+        "Li-Chen Wang, Tiny BASIC Interpreter version 3.0 for 8080, 26 April 1977, 8080 assembly source — header comment blocks \"*** REM *** IF *** INPUT *** & LET (& DEFLT) ***\", \"*** NEW *** STOP *** RUN (& FRIENDS) *** & GOTO ***\", \"*** SETVAL *** FIN *** ENDCHK ***\" and the PRINT command block: https://raw.githubusercontent.com/pvmm/tinybasic/master/tinybasic.asm"
+      ],
+      "note": "No THEN anywhere in the language and no loop that tests a condition, so the loop is four GOTOs."
+    }
+  ]
+}

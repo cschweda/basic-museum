@@ -1,0 +1,20 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1":  { "basicLine": null, "class": "dialect", "note": "No line numbers anywhere in this listing; QBasic keeps them only as optional labels and essentially nobody used them. CONST also does something no earlier dialect here could: it names the target as a constant, where the others left it in a variable nothing stopped you reassigning." },
+    "2":  { "basicLine": null, "class": "dialect", "note": "Types are declared rather than encoded in the variable's name. BBC BASIC said guess%; this says what it means." },
+    "3":  { "basicLine": null, "class": "dialect", "note": "The counter, declared the same way. Palo Alto Tiny BASIC had twenty-six single-letter variables and no types at all." },
+    "4":  { "basicLine": null, "class": "shared",  "note": "DIM only declares, so the counter is still initialised on its own line." },
+    "5":  { "basicLine": null, "class": "dialect", "note": "DO opens the loop and LOOP UNTIL closes it, so the body is bracketed on both sides. The condition can go on either keyword; putting it on LOOP is what makes the body run at least once, exactly as BBC BASIC's UNTIL does." },
+    "6":  { "basicLine": null, "class": "dialect", "note": "INPUT with a prompt, as on the BBC — but read the comma carefully, because it does the opposite thing here. In BBC BASIC the comma is what prints the question mark; in QBasic the comma is what suppresses it, and a semicolon is what asks for it. Two dialects, one punctuation mark, inverted meanings." },
+    "7":  { "basicLine": null, "class": "shared",  "note": "Unchanged since 1976." },
+    "8":  { "basicLine": null, "class": "dialect", "note": "SELECT CASE replaces the pair of IFs with one statement that says 'these are the cases'." },
+    "9":  { "basicLine": null, "class": "dialect", "note": "CASE IS < compares against the selector without naming it again. IS is not optional garnish: the reference requires it before any relational operator, because a bare CASE expects a value to match, not a comparison to evaluate." },
+    "10": { "basicLine": null, "class": "shared",  "note": "The message, unchanged." },
+    "11": { "basicLine": null, "class": "dialect", "note": "The second case. Tiny BASIC spent a jump, a label, a print and a jump back to say this." },
+    "12": { "basicLine": null, "class": "shared",  "note": "The message, unchanged." },
+    "13": { "basicLine": null, "class": "dialect", "note": "END SELECT closes the block. Blocks that close are the whole difference between this listing and the 1976 one." },
+    "14": { "basicLine": null, "class": "dialect", "note": "The exit condition, stated once, at the bottom." },
+    "15": { "basicLine": null, "class": "shared",  "note": "Fifteen years and the last line is the same sentence." }
+  }
+}

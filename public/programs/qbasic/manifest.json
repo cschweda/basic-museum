@@ -1,0 +1,27 @@
+{
+  "dialect": "qbasic",
+  "name": "QBasic",
+  "year": 1991,
+  "machine": "Intel x86",
+  "axis": "No line numbers; blocks that open and close; declared types.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "original",
+      "verified": "manual",
+      "sources": [
+        "Microsoft QBasic 1.1 on-line help / QuickBASIC language reference, as transcribed at qbasic.net — INPUT: syntax INPUT[;][\"promptstring\"{;|,}]variablelist, where \";\" prints a question mark at the end of the promptstring and \",\" prints the promptstring without one: https://qbasic.net/en/reference/qb11/Statement/INPUT.htm",
+        "Same reference — SELECT CASE: expressionlist forms include \"IS relational-operator expression\" and \"The IS keyword must precede any relational operators in an expression\"; block closed by END SELECT: https://qbasic.net/en/reference/qb11/Statement/SELECT-CASE.htm",
+        "Same reference — DO...LOOP: \"DO [statementblock] LOOP [{WHILE | UNTIL} condition]\", the bottom-tested form, which \"executes at least once\": https://qbasic.net/en/reference/qb11/Statement/DO...LOOP.htm",
+        "Same reference — CONST constantname = expression (\"Constants cannot be inadvertently changed\") and DIM [SHARED] variable[(subscripts)][AS type], elementary types INTEGER, LONG, SINGLE, DOUBLE, STRING: https://qbasic.net/en/reference/qb11/Statement/CONST.htm"
+      ],
+      "note": "The end of the line-numbered era, running the same program as 1976."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1": { "basicLine": 10, "class": "dialect", "note": "LET is optional and almost nobody typed it. The Programmer's Reference Guide gives the format as [LET] <variable> = <expression> and says plainly that programmers leave LET out because it \"wastes valuable memory\". Palo Alto Tiny BASIC allows the same omission; the ZX81, one column over, does not." },
+    "2": { "basicLine": 20, "class": "shared",  "note": "The counter. Every number here is a five-byte Microsoft float, so a variable holding 0 and a variable holding 0.5 cost exactly the same." },
+    "3": { "basicLine": 30, "class": "shared",  "note": "Printed rather than handed to INPUT, for the same reason as in Tiny BASIC: INPUT's own prompt would put the question and the answer on one line." },
+    "4": { "basicLine": 40, "class": "shared",  "note": "INPUT prints a question mark of its own before reading, which is where the ? in the transcript comes from, and it appears whether or not you supply a prompt. Give it too few values and it prints two question marks and waits for the rest." },
+    "5": { "basicLine": 50, "class": "shared",  "note": "Float arithmetic on a value that is conceptually an integer. The line is character-for-character what Tiny BASIC does; the numeric model underneath is not." },
+    "6": { "basicLine": 60, "class": "dialect", "note": "The colon separates statements, so the test and its whole consequence fit on one line. The Guide's own example is this exact shape: IF RND(1) < .5 THEN X=X+1: GOTO 130. Tiny BASIC can concatenate too, with a semicolon rather than a colon; the ZX81 cannot do it at all, which is why its version of this line needs four lines." },
+    "7": { "basicLine": 70, "class": "dialect", "note": "Still two IFs and still no ELSE. Commodore BASIC will also take a bare line number after THEN, or IF ... GOTO with no THEN at all — three spellings of one jump, where the ZX81 permits exactly one and Tiny BASIC permits none of them." },
+    "8": { "basicLine": 80, "class": "dialect", "note": "Semicolons join items with no zone padding — and note that the spaces in CORRECT IN 3 GUESSES are not inside the string literals. Commodore prints a positive number with a leading space where the minus sign would go and a trailing space after it. The ZX81 does neither, which is why its line 80 has to spell those spaces out." },
+    "9": { "basicLine": 90, "class": "shared",  "note": "END rather than STOP. The Guide says END is not necessary at all, but recommends a program conclude with one \"rather than just running out of lines\". STOP halts identically and additionally reports the break and the line it happened on." }
+  }
+}

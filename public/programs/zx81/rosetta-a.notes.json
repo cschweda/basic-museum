@@ -1,0 +1,18 @@
+{
+  "program": "rosetta-a.bas",
+  "lines": {
+    "1":  { "basicLine": 10,  "class": "forced",  "note": "LET is compulsory, and the manual says so in as many words: \"In some versions of BASIC you are allowed to omit LET & just type in (say) EGGS=58. This is not allowed on the ZX81.\" More to the point, you did not type L-E-T — one press of the L key emitted the whole keyword." },
+    "2":  { "basicLine": 20,  "class": "shared",  "note": "One keystroke for LET, then the rest a character at a time as the cursor drops out of keyword mode into letter mode. The mode changes under you; you do not change it." },
+    "3":  { "basicLine": 30,  "class": "shared",  "note": "The P key emitted PRINT. Because keywords arrive whole, a misspelled keyword is not something you can type — the ZX81's set of possible syntax errors is strictly smaller than everyone else's." },
+    "4":  { "basicLine": 40,  "class": "forced",  "note": "INPUT takes a variable and nothing else. The manual's whole definition is \"INPUT v\", with no prompt string anywhere in it, which is why line 30 exists. The typing appears in the bottom two lines of the screen rather than inline, so there is no question mark in the ZX81's own transcript at all." },
+    "5":  { "basicLine": 50,  "class": "shared",  "note": "Floating point, on a machine with 1K of RAM in its base configuration — and the display file lives in that same 1K, so a screen full of output is paid for out of program space." },
+    "6":  { "basicLine": 60,  "class": "forced",  "note": "THEN must be followed by a statement, so branching costs two keywords and two keystrokes: THEN, then GOTO. Appendix C states the rule as a prohibition — \"The form 'IF x THEN line number' is not allowed\" — and that is precisely the form Commodore BASIC does allow. There is no ELSE in the language." },
+    "7":  { "basicLine": 70,  "class": "forced",  "note": "The other half of the test, and the reason this listing is thirteen lines rather than nine. A ZX81 program line holds one statement and there is no separator to add a second — the colon arrived with the Spectrum — so unlike the Commodore this IF cannot carry both its PRINT and its GOTO." },
+    "8":  { "basicLine": 80,  "class": "dialect", "note": "Semicolon joins items with nothing between them, and the ZX81 adds no spaces of its own around a number. The spaces in CORRECT IN 3 GUESSES therefore have to be inside the string literals. Compare the Commodore's line 80, which gets them for free." },
+    "9":  { "basicLine": 90,  "class": "forced",  "note": "Without STOP, execution falls into the TOO LOW handler. The manual makes the identical point about its own first subroutine example — the STOP \"is very important because otherwise the program will run on\". STOP halts with report 9." },
+    "10": { "basicLine": 100, "class": "forced",  "note": "Branch targets after the end of the program, exactly as in Tiny BASIC. Here, though, it is genuinely forced rather than conventional: one statement per line leaves nowhere else for them to go." },
+    "11": { "basicLine": 110, "class": "forced",  "note": "Still GOTO. The ZX81 has FOR/NEXT and GOSUB/RETURN and nothing that repeats on a condition." },
+    "12": { "basicLine": 120, "class": "forced",  "note": "The mirror of line 100." },
+    "13": { "basicLine": 130, "class": "forced",  "note": "Structurally this is Tiny BASIC's listing, five years later, and what changed is how you typed it rather than what you typed. The one structural change made it stricter, not looser: THEN is now mandatory, where 1976 had no THEN at all." }
+  }
+}

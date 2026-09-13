@@ -1,0 +1,25 @@
+{
+  "dialect": "bbc",
+  "name": "BBC BASIC",
+  "year": 1981,
+  "machine": "MOS 6502",
+  "axis": "Structured: named procedures, REPEAT/UNTIL, declared integers.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "original",
+      "verified": "manual",
+      "sources": [
+        "John Coll (ed. David Allen), \"BBC Microcomputer System User Guide\" (British Broadcasting Corporation / Acorn Computers, 1982) — section 14 REPEAT, UNTIL, TRUE, FALSE; section 9 on integer variables (% suffix, -2,147,483,648 to 2,147,483,647, stored in 32 bits, held with complete accuracy) and on variable names (\"must not start with a basic keyword\"); the INPUT keyword entry (\"If you do not wish the computer automatically to print a question mark then omit the comma\"); the END keyword entry (\"END is optional but may be used as many times as required in a program\"); and section 2 (\"the computer only recognises commands typed in using capital letters\"): https://www.bbcmicrobot.com/docs/BBC_User_Guide.pdf",
+        "Acorn/RISC OS \"BBC BASIC Reference Manual\", Part 2 chapter 11, Inputting data: \"The comma in line 10 tells the computer to print a question mark when it wants input from the keyboard. If you leave out the comma, the question mark is not printed. A semi-colon may be used, with exactly the same effect as the comma.\": http://www.riscos.com/support/developers/bbcbasic/part2/inputting.html"
+      ],
+      "note": "The first listing where the loop is a loop rather than a pattern of jumps."
+    }
+  ]
+}

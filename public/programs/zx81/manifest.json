@@ -1,0 +1,25 @@
+{
+  "dialect": "zx81",
+  "name": "Sinclair ZX81",
+  "year": 1981,
+  "machine": "Zilog Z80",
+  "axis": "Single-keypress keywords; a syntax error you cannot type.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "original",
+      "verified": "manual",
+      "sources": [
+        "Steven Vickers, \"ZX81 BASIC Programming\" (Sinclair Research, 1981) — chapter 6 (\"This is not allowed on the ZX81\" on omitting LET), chapter 10 (IF condition THEN statement; STOP and report 9; the note that \"IF condition THEN line number\" is not available), chapter 4 (commas set columns, semicolons do not), chapter 16 (STOP before a subroutine \"is very important because otherwise the program will run on\"): https://www.historybit.it/wp-content/uploads/2018/09/ZX81_BasicProgramming.pdf",
+        "Same manual, Appendix C — the formal statement list: \"IF x THEN s ... The form 'IF x THEN line number' is not allowed\"; \"INPUT v — Stops (with no special prompt) & waits for the user to type in an expression\"; \"LET v=e ... LET cannot be omitted\"; \"STOP — Stops the program with report 9\"; and the keyword/letter/function cursor modes."
+      ],
+      "note": "Nearly identical to Tiny BASIC on the page and nothing like it to type — and the one listing of the five where the four jumps are genuinely forced."
+    }
+  ]
+}
