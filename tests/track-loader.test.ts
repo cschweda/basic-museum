@@ -44,4 +44,20 @@ describe('loadTrack', () => {
     await expect(rejection).rejects.not.toBeInstanceOf(TrackNotFoundError)
     await expect(rejection).rejects.toThrow(/broken/)
   })
+
+  it('names the notes file when it is not valid JSON', async () => {
+    const rejection = loadTrack('number-guess', 'tests/fixtures/malformed-notes')
+    await expect(rejection).rejects.not.toBeInstanceOf(TrackNotFoundError)
+    await expect(rejection).rejects.toThrow(/rosetta-a\.notes\.json is not valid JSON/)
+    await expect(rejection).rejects.toThrow(/malformed-notes[/\\]demo-dialect/)
+  })
+
+  it('names the notes file when a source line has no entry in it', async () => {
+    // The unguarded entry.class read is deliberate — a missing note is a
+    // content defect, not something to default away — but the failure has to
+    // say which of seventeen dialects' files to open.
+    const rejection = loadTrack('number-guess', 'tests/fixtures/missing-note')
+    await expect(rejection).rejects.not.toBeInstanceOf(TrackNotFoundError)
+    await expect(rejection).rejects.toThrow(/missing-note[/\\]demo-dialect[/\\]rosetta-a\.notes\.json/)
+  })
 })

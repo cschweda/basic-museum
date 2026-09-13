@@ -37,7 +37,13 @@
           "graphics": { "type": "string", "enum": ["character", "block", "pixel"] },
           "breaksIn": { "type": "string" },
           "worksIn": { "type": "string" }
-        }
+        },
+        "$comment": "Doc 00 §5.3: every Rosetta listing carries a parity contract. Enforced here rather than left to review so Phase 1a inherits it across seventeen manifests instead of backfilling it. Other kinds are unaffected.",
+        "if": {
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["rosetta-a", "rosetta-b"] } }
+        },
+        "then": { "required": ["parity"] }
       }
     }
   }

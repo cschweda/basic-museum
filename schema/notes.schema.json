@@ -13,7 +13,8 @@
       "propertyNames": { "pattern": "^[1-9][0-9]*$" },
       "additionalProperties": {
         "type": "object",
-        "required": ["class", "note"],
+        "$comment": "basicLine is required, not optional: an omitted field is indistinguishable from an explicit null, and null silently disables the validator's only mechanical check that a note is aligned to the source line it sits on. A dialect with no line numbers declares null on purpose.",
+        "required": ["basicLine", "class", "note"],
         "additionalProperties": false,
         "properties": {
           "basicLine": { "type": ["integer", "null"], "minimum": 0 },

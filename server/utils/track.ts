@@ -20,29 +20,24 @@ export class TrackNotFoundError extends Error {
   }
 }
 
-/** Reads and parses one dialect's manifest.json, naming itself on any failure. */
-async function readManifest(dir: string): Promise<any> {
-  const manifestPath = join(dir, 'manifest.json')
-
+/**
+ * Reads and parses one JSON file, naming its path on any failure. Both content
+ * files go through this: across seventeen dialects, a build failure's first
+ * question is "which one?" and a bare SyntaxError answers neither that nor
+ * "which file".
+ */
+async function readJson(path: string): Promise<any> {
   let raw: string
   try {
-    raw = await readFile(manifestPath, 'utf8')
+    raw = await readFile(path, 'utf8')
   } catch (e) {
-    throw new Error(`could not read ${manifestPath}: ${(e as Error).message}`)
+    throw new Error(`could not read ${path}: ${(e as Error).message}`)
   }
-
-  let manifest: any
   try {
-    manifest = JSON.parse(raw)
+    return JSON.parse(raw)
   } catch (e) {
-    throw new Error(`${manifestPath} is not valid JSON: ${(e as Error).message}`)
+    throw new Error(`${path} is not valid JSON: ${(e as Error).message}`)
   }
-
-  if (!Array.isArray(manifest?.programs)) {
-    throw new Error(`${manifestPath}: missing or invalid "programs" array`)
-  }
-
-  return manifest
 }
 
 export async function loadTrack(track: string, programsDir = 'public/programs'): Promise<TrackPayload> {
@@ -54,24 +49,38 @@ export async function loadTrack(track: string, programsDir = 'public/programs'):
 
   for (const dialect of dialects) {
     const dir = join(programsDir, dialect)
-    const manifest = await readManifest(dir)
+    const manifestPath = join(dir, 'manifest.json')
+    const manifest = await readJson(manifestPath)
+    if (!Array.isArray(manifest?.programs)) {
+      throw new Error(`${manifestPath}: missing or invalid "programs" array`)
+    }
+
     const program = manifest.programs.find((p: any) => p.track === track)
     if (!program) continue
 
     const raw = await readFile(join(dir, program.file), 'utf8')
-    const notes = JSON.parse(await readFile(join(dir, program.notes), 'utf8'))
+    const notesPath = join(dir, program.notes)
+    const notes = await readJson(notesPath)
     const text = sourceLines(raw)
 
-    const lines: TrackLine[] = text.map((t, i) => {
-      const entry = notes.lines[String(i + 1)]
-      return {
-        index: i + 1,
-        basicLine: entry && 'basicLine' in entry ? entry.basicLine : leadingLineNumber(t),
-        text: t,
-        class: entry.class,
-        note: entry.note
-      }
-    })
+    // entry.class and entry.note stay unguarded on purpose: a source line with
+    // no note is a content defect and must fail the build. The wrapper is not a
+    // guard — the same throw still happens — it only names the file to open.
+    let lines: TrackLine[]
+    try {
+      lines = text.map((t, i) => {
+        const entry = notes.lines[String(i + 1)]
+        return {
+          index: i + 1,
+          basicLine: entry && 'basicLine' in entry ? entry.basicLine : leadingLineNumber(t),
+          text: t,
+          class: entry.class,
+          note: entry.note
+        }
+      })
+    } catch (e) {
+      throw new Error(`${notesPath}: ${(e as Error).message}`)
+    }
 
     listings.push({
       dialect: manifest.dialect,

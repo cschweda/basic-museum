@@ -1,0 +1,22 @@
+{
+  "dialect": "demo-dialect",
+  "name": "Demo Dialect",
+  "year": 1976,
+  "machine": "8080",
+  "axis": "A fixture, not a dialect.",
+  "complete": false,
+  "programs": [
+    {
+      "file": "rosetta-a.bas",
+      "notes": "rosetta-a.notes.json",
+      "title": "Number Guess",
+      "kind": "rosetta-a",
+      "track": "number-guess",
+      "parity": "strict",
+      "source": "original",
+      "verified": "manual",
+      "sources": ["A fixture source."],
+      "note": "Fixture whose notes file is not valid JSON."
+    }
+  ]
+}
