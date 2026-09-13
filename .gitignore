@@ -1,0 +1,44 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# nuxt / nitro build output
+.nuxt
+.output
+.nitro
+.data
+.cache
+dist
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+logs
+
+# test + coverage artefacts
+coverage
+.nyc_output
+test-results
+playwright-report
+blob-report
+.playwright
+
+# netlify
+.netlify
+
+# editor / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ROM images: never commit one whose licence has not been verified and recorded
+# in rom-runtime/roms/LICENSES.md first. See design doc section 3.7.
+rom-runtime/roms/*
+!rom-runtime/roms/LICENSES.md
+!rom-runtime/roms/.gitkeep

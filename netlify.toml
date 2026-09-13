@@ -1,0 +1,37 @@
+# Netlify configuration for BASIC Museum.
+#
+# Written ahead of the code, so treat the build block as a starting point: confirm the
+# publish directory against whatever `nuxt generate` actually emits once the app exists.
+# Nuxt writes `.output/public` and exposes it as `dist`; `dist` is what Netlify's own Nuxt
+# guidance specifies.
+
+[build]
+  command = "pnpm generate"
+  publish = "dist"
+
+[build.environment]
+  # Node version is also pinned in .nvmrc; keep the two in step.
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--version"   # stop Netlify running npm install; pnpm is the package manager
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Hashed build assets are immutable.
+[[headers]]
+  for = "/_nuxt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Sample programs and manifests are content, not build output: revalidate them.
+[[headers]]
+  for = "/programs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# The site is statically generated, so every route is prerendered and no SPA catch-all
+# redirect is wanted -- a catch-all would mask genuine 404s for mistyped dialect slugs.
