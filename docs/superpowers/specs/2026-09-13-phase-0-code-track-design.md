@@ -165,7 +165,9 @@ Content is read **at build time**, not fetched by the browser.
 
 ### Netlify
 
-**`netlify.toml` currently specifies `publish = "dist"`, which is wrong and must be fixed to `.output/public`.** `dist` is the Nuxt 2 convention; Nuxt 4's `nuxt generate` emits `.output/public`. Because the value is set explicitly it overrides Netlify's framework detection, so as committed it would deploy an empty directory. Verified against Nuxt 4 deployment documentation on 2026-09-13.
+**`netlify.toml`'s `publish = "dist"` is correct. Do not change it to `.output/public`.** Verified empirically on 2026-09-13 by building both ways. Nitro selects its preset from the environment: locally it uses `static` and writes `.output/public`, leaving `dist` as a symlink to it; on Netlify CI (`NETLIFY=true`) it uses `netlify-static` and writes a real `dist/`, leaving `.output/public` empty. `dist` therefore resolves in both environments and `.output/public` in neither.
+
+The Netlify preset is also what emits `_redirects`, which is where the `/` → `/code/number-guess` route rule actually lands — neither build produces a root `index.html`, so that file is what serves `/`. Pinning `nitro.preset: 'static'` would make the output deterministic at the cost of discarding `_redirects` and `_headers`, breaking the redirect on the deployed site. An earlier draft of this spec asserted the opposite; it was wrong.
 
 `NPM_FLAGS = "--version"` stays — it stops Netlify running `npm install` over a pnpm project.
 

@@ -141,20 +141,24 @@ Run: `pnpm dev`, then open `http://localhost:3000/code/number-guess`
 Expected: the heading reads `Track: number-guess`. Also confirm `http://localhost:3000/` redirects to `/code/number-guess`.
 Stop the dev server.
 
-- [ ] **Step 8: Verify the generate output directory, then fix `netlify.toml`**
+- [ ] **Step 8: Verify the generate output directory in BOTH environments; leave `publish = "dist"` alone**
 
-Run: `pnpm generate && ls .output/public`
-Expected: `index.html` and a `code/number-guess/index.html` exist. Confirm no `dist/` directory was produced.
+Nitro picks its preset from the environment, so a local build and a Netlify build do not agree. Check both:
 
-Now edit `netlify.toml` and change the publish line:
+```bash
+rm -rf .output dist && pnpm generate
+ls -ld dist .output/public        # static preset: .output/public real, dist a symlink to it
 
-```toml
-[build]
-  command = "pnpm generate"
-  publish = ".output/public"
+rm -rf .output dist && NETLIFY=true pnpm generate
+ls -ld dist .output/public        # netlify-static preset: dist real, .output/public absent
+cat dist/_redirects               # must contain: /  /code/number-guess  302
 ```
 
-Leave `NPM_FLAGS = "--version"` alone — it stops Netlify running `npm install` over a pnpm project.
+Expected: `dist` resolves to the built site in both runs; `.output/public` only in the first. `dist/_redirects` carries the root redirect generated from `routeRules`.
+
+**Leave `netlify.toml` exactly as it is.** `publish = "dist"` is already correct, and `NPM_FLAGS = "--version"` stops Netlify running `npm install` over a pnpm project. Replace only the stale comment above `[build]`, which claims the value needs confirming, with a note recording what the two builds above proved.
+
+Neither build emits a root `index.html` — `/` is served by the `_redirects` entry, which exists only under the Netlify preset. That is expected, not a defect.
 
 - [ ] **Step 9: Commit**
 
