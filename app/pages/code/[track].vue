@@ -26,7 +26,10 @@ useHead({ title: 'Number Guess — one program, five dialects' })
     <h1 class="text-3xl font-bold">Number Guess</h1>
     <p class="mt-2 text-lg text-neutral-700 dark:text-neutral-300">
       One program, five dialects, fifteen years. The target is set rather than drawn at random,
-      so every listing produces the same transcript and every difference below is pure dialect.
+      so every listing plays out the same exchange in the same order. What differs is how each
+      machine presents it — where the prompt goes, how numbers are spaced, whether the machine
+      had lower case to print at all — and every one of those differences is itself a dialect
+      fact, annotated below.
     </p>
 
     <ClassLegend v-model="forcedOnly" :forced-count="forcedCount" :total-count="totalCount" />
