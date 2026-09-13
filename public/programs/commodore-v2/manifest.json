@@ -1,7 +1,7 @@
 {
   "dialect": "commodore-v2",
   "name": "Commodore BASIC v2",
-  "year": 1977,
+  "year": 1979,
   "machine": "MOS 6502",
   "axis": "The one everyone remembers; Microsoft float40 under a friendly surface.",
   "complete": false,

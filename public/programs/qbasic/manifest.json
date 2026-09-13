@@ -19,7 +19,8 @@
         "Microsoft QBasic 1.1 on-line help / QuickBASIC language reference, as transcribed at qbasic.net — INPUT: syntax INPUT[;][\"promptstring\"{;|,}]variablelist, where \";\" prints a question mark at the end of the promptstring and \",\" prints the promptstring without one: https://qbasic.net/en/reference/qb11/Statement/INPUT.htm",
         "Same reference — SELECT CASE: expressionlist forms include \"IS relational-operator expression\" and \"The IS keyword must precede any relational operators in an expression\"; block closed by END SELECT: https://qbasic.net/en/reference/qb11/Statement/SELECT-CASE.htm",
         "Same reference — DO...LOOP: \"DO [statementblock] LOOP [{WHILE | UNTIL} condition]\", the bottom-tested form, which \"executes at least once\": https://qbasic.net/en/reference/qb11/Statement/DO...LOOP.htm",
-        "Same reference — CONST constantname = expression (\"Constants cannot be inadvertently changed\") and DIM [SHARED] variable[(subscripts)][AS type], elementary types INTEGER, LONG, SINGLE, DOUBLE, STRING: https://qbasic.net/en/reference/qb11/Statement/CONST.htm"
+        "Same reference — CONST constantname = expression (\"Constants cannot be inadvertently changed\") and DIM [SHARED] variable[(subscripts)][AS type], elementary types INTEGER, LONG, SINGLE, DOUBLE, STRING: https://qbasic.net/en/reference/qb11/Statement/CONST.htm",
+        "Same reference — PRINT, Item-Format Rules: \"A printed number is always followed by a space. If the number is positive, it is also preceded by a space; if the number is negative, it is preceded by a minus sign (-).\" This is why line 15's string literals carry no spaces of their own: https://qbasic.net/en/reference/qb11/Statement/PRINT.htm"
       ],
       "note": "The end of the line-numbered era, running the same program as 1976."
     }
