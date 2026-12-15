@@ -1,0 +1,4 @@
+# GHSA-p4f5-76q4-ffq7 / CVE-2026-140097: keep Vite off the dev-server RCE releases.
+# Held on the 8.3 line: Vite 8.4 brings rolldown 1.5, Nuxt 4.5 expects ~1.2.
+overrides:
+  "vite@<8.3.7": ~8.3.8
